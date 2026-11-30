@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#04070e">
-<title>Warframe Live Updates</title>
+<title>Warframe Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Orbitron:wght@700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
@@ -66,11 +66,11 @@ body::after{
 @keyframes bgSpaceDrift{0%{background-position:0 0}100%{background-position:-360px -260px}}
 @keyframes bgSpaceTwinkle{0%,100%{opacity:.45}50%{opacity:.85}}
 
-.screen{position:relative;z-index:1;width:100vw;height:100vh;padding:11px 18px 10px;display:flex;flex-direction:column;gap:7px}
+.screen{position:relative;z-index:1;width:100vw;height:100vh;padding:8px 16px;display:flex;flex-direction:column;gap:5px}
 
 /* ===== HEADER ===== */
 header{
-  height:54px;flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  height:54px;flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;
   padding-bottom:7px;position:relative;
   border-bottom:1px solid rgba(83,229,232,.24);
 }
@@ -130,17 +130,28 @@ h1 em{
 @keyframes sepPulse{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.18)}}
 @keyframes liveHolo{0%{background-position:0% center}100%{background-position:220% center}}
 
-.headright{text-align:right;min-width:190px}
+.head-build{
+  display:flex;flex-direction:column;align-items:center;gap:0;padding:3px 18px;margin-top:-3px;
+  background:linear-gradient(145deg, rgba(16,33,46,.92), rgba(8,16,26,.96));
+  border:1px solid rgba(83,229,232,.3);border-radius:9px;
+  box-shadow:inset 0 1px 0 rgba(134,249,252,.12), 0 3px 12px rgba(0,0,0,.4);
+}
+.hb-label{font-family:'Orbitron',sans-serif;font-size:8.5px;letter-spacing:1.6px;color:var(--muted);font-weight:700}
+.hb-val{font-family:'Orbitron',sans-serif;font-size:13.5px;font-weight:700;color:var(--accent-bright);text-shadow:0 0 10px rgba(83,229,232,.35);line-height:1.2}
+.hb-sub{font-size:10.5px;color:var(--muted);letter-spacing:.8px;font-weight:600}
+.head-build{justify-self:start}
+.brand{justify-self:center}
+.headright{text-align:right;min-width:190px;justify-self:end}
 .live{font-family:'Orbitron',sans-serif;color:var(--green);font-size:12px;letter-spacing:2.2px;font-weight:700}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:8px;box-shadow:0 0 10px var(--green);animation:liveDot 1.8s ease-in-out infinite}
 @keyframes liveDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
 .headmeta{font-size:13px;color:var(--muted);margin-top:3px;letter-spacing:1.2px;font-weight:700}
 #warning{color:var(--gold-bright);font-size:10.5px;letter-spacing:1px;min-height:13px;font-weight:700}
 
-/* ===== TOP COMMAND STRIP: DARVO · PRIME RESURGENCE · ARCHON HUNT · EVENTS · BUILD ===== */
+/* ===== TOP COMMAND STRIP: DARVO · SORTIE · PRIME RESURGENCE · ARCHON HUNT · EVENTS · ALERTS ===== */
 .top-cards{
   display:grid;
-  grid-template-columns:1.1fr 1.2fr 1.2fr 1fr 0.72fr;
+  grid-template-columns:1.15fr 1.2fr 1.2fr 1.2fr 1.2fr;
   gap:8px;
   flex:none;
 }
@@ -163,6 +174,27 @@ h1 em{
   box-shadow:0 0 10px rgba(83,229,232,.55);
 }
 .top-card.darvo-card::before{background:linear-gradient(180deg, var(--gold-bright), #a67418);box-shadow:0 0 10px rgba(255,215,0,.55)}
+.top-card.sortie-card,.top-card.events-card,.top-card.alerts-card{touch-action:pan-y}
+.alerts-card .tc-label{color:var(--accent-bright)}
+.top-card.sortie-card{
+  background:
+    radial-gradient(circle at 95% 20%, rgba(255,160,60,.12), transparent 52%),
+    linear-gradient(145deg, rgba(36,24,14,.95), rgba(16,10,6,.98));
+  border-color:rgba(255,170,70,.32);
+  touch-action:pan-y;
+}
+.top-card.sortie-card::before{background:linear-gradient(180deg, #ffb347, #b3611a);box-shadow:0 0 10px rgba(255,179,71,.6)}
+.sortie-card .tc-label{color:#ffc27a}
+.sortie-card .tc-pill{background:rgba(255,179,71,.16);color:#ffd19a;border-color:rgba(255,179,71,.4)}
+.sw-viewport{position:relative;height:34px;overflow:hidden}
+.sw-slide{
+  position:absolute;inset:0;display:flex;flex-direction:column;gap:2px;justify-content:center;
+  opacity:0;transform:translateX(100%);
+  transition:transform .55s cubic-bezier(.4,0,.2,1), opacity .55s ease;
+  pointer-events:none;
+}
+.sw-slide.active{opacity:1;transform:translateX(0)}
+.sw-slide.prev{opacity:0;transform:translateX(-100%)}
 .top-card.resurgence-card{
   background:
     radial-gradient(circle at 95% 20%, rgba(215,158,255,.14), transparent 52%),
@@ -178,6 +210,8 @@ h1 em{
 }
 .top-card.archon-card::before{background:linear-gradient(180deg, #ff7b54, #9c1b30);box-shadow:0 0 10px rgba(255,123,84,.6)}
 .top-card.events-card::before{background:linear-gradient(180deg, var(--crimson-bright), #8b1e36);box-shadow:0 0 10px rgba(255,77,109,.55)}
+.top-card::after{content:"";position:absolute;top:0;left:-60%;width:45%;height:100%;background:linear-gradient(105deg, transparent 20%, rgba(255,255,255,.055) 50%, transparent 80%);pointer-events:none;animation:cardSweep 8s ease-in-out infinite}
+@keyframes cardSweep{0%,65%{left:-60%}100%{left:125%}}
 .top-card:hover{transform:translateY(-1px);border-color:rgba(83,229,232,.55);box-shadow:inset 0 1px 0 rgba(134,249,252,.18), 0 0 20px rgba(83,229,232,.18)}
 
 .tc-meta{display:flex;flex-direction:column;gap:2px;min-width:0;padding-left:5px;flex:1}
@@ -201,15 +235,16 @@ h1 em{
 .build-card .tc-main{font-family:'Orbitron',sans-serif;font-size:14px;color:var(--accent-bright);text-shadow:0 0 10px rgba(83,229,232,.35)}
 
 /* ===== BARO STRIP — ANIMATED DEEP SPACE + SYNCED ROCKET + PLANET STAGE ===== */
+.baro-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:none;align-items:stretch}
 .baro-strip{
-  flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;
-  border:1px solid rgba(110,185,255,.32);border-radius:10px;padding:4px 18px;
+  display:grid;grid-template-columns:minmax(0,1fr) 280px;grid-template-rows:auto auto;align-items:center;column-gap:12px;row-gap:3px;
+  border:1px solid rgba(110,185,255,.32);border-radius:10px;padding:8px 18px;
   background:
     radial-gradient(ellipse at 25% 50%, rgba(42,72,145,.38), transparent 55%),
     radial-gradient(ellipse at 75% 45%, rgba(112,48,160,.28), transparent 55%),
     linear-gradient(135deg,#040714 0%, #091026 50%, #0d081d 100%);
   border-left:3px solid var(--gold-bright);
-  position:relative;overflow:hidden;min-height:58px;
+  position:relative;overflow:hidden;min-height:92px;
   box-shadow:0 4px 16px rgba(0,0,0,.55), inset 0 1px 0 rgba(140,210,255,.14), 0 0 22px rgba(45,90,180,.15);
 }
 .baro-nebula{
@@ -267,7 +302,7 @@ h1 em{
   100%{left:-15%;top:42px;opacity:0}
 }
 
-.baro-left{display:flex;align-items:center;gap:10px;position:relative;z-index:3;flex:1}
+.baro-left{display:flex;align-items:center;gap:10px;position:relative;z-index:3;grid-column:1;grid-row:1;align-self:end;flex-wrap:wrap}
 .baro-label{font-family:'Orbitron',sans-serif;display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:2px;color:var(--gold-bright);text-transform:uppercase;text-shadow:0 0 12px rgba(255,215,0,.5)}
 .baro-label .pulse-gold{width:9px;height:9px;border-radius:50%;background:var(--gold-bright);animation:pulseGold 1.6s infinite}
 @keyframes pulseGold{0%{box-shadow:0 0 0 0 rgba(255,215,0,.6)}70%{box-shadow:0 0 0 9px rgba(255,215,0,0)}100%{box-shadow:0 0 0 0 rgba(255,215,0,0)}}
@@ -281,37 +316,45 @@ h1 em{
 
 .orbit-stage{
   position:relative;z-index:2;flex-shrink:0;
-  width:280px;height:52px;
+  width:280px;height:68px;grid-column:2;grid-row:1 / span 2;align-self:center;
   display:flex;align-items:center;justify-content:flex-end;
 }
 .orbit-trail{
-  position:absolute;left:16px;right:68px;top:50%;height:1px;
-  background:linear-gradient(90deg, rgba(83,229,232,.08), rgba(255,215,0,.45));
-  border-top:1px dashed rgba(255,215,0,.35);
+  position:absolute;left:12px;right:94px;top:50%;height:1px;
+  background:linear-gradient(90deg, rgba(83,229,232,.08), rgba(255,215,0,.5));
+  border-top:1px dashed rgba(255,215,0,.38);
   transform:translateY(-50%);
 }
 .planet-wrap{
-  position:absolute;right:24px;top:50%;width:46px;height:46px;
+  position:absolute;right:14px;top:50%;width:66px;height:66px;
   transform:translateY(-50%);
   display:grid;place-items:center;
-  animation:planetFloat 5s ease-in-out infinite;
+  animation:planetFloat 4.8s ease-in-out infinite;
 }
 @keyframes planetFloat{
-  0%,100%{transform:translateY(-50%) scale(1)}
-  50%{transform:translateY(calc(-50% - 2px)) scale(1.02)}
+  0%,100%{transform:translateY(-50%) scale(1) rotate(0deg)}
+  50%{transform:translateY(calc(-50% - 3px)) scale(1.035) rotate(1.5deg)}
 }
 .planet-halo{
-  position:absolute;inset:-6px;border-radius:50%;
-  border:1px solid rgba(122,245,248,.28);
-  box-shadow:0 0 18px rgba(83,229,232,.25);
-  animation:haloSpin 10s linear infinite;
+  position:absolute;inset:-7px;border-radius:50%;
+  border:1.5px solid rgba(122,245,248,.34);
+  box-shadow:0 0 22px rgba(83,229,232,.32), inset 0 0 14px rgba(83,229,232,.14);
+  animation:haloSpin 9s linear infinite, planetAtmoPulse 3.6s ease-in-out infinite;
+}
+.planet-halo::before{
+  content:"";position:absolute;inset:-6px;border-radius:50%;
+  border:1px dashed rgba(255,215,0,.28);
+  animation:haloSpinRev 15s linear infinite;
 }
 .planet-halo::after{
-  content:"";position:absolute;top:-2px;left:50%;width:4px;height:4px;border-radius:50%;
-  background:var(--gold-bright);box-shadow:0 0 6px var(--gold-bright);
+  content:"";position:absolute;top:-3px;left:50%;width:5px;height:5px;border-radius:50%;
+  background:var(--gold-bright);box-shadow:0 0 8px var(--gold-bright), 0 0 14px rgba(255,215,0,.6);
 }
 @keyframes haloSpin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
-.planet-svg{width:46px;height:46px;overflow:visible;filter:drop-shadow(0 0 10px rgba(100,190,255,.35))}
+@keyframes haloSpinRev{0%{transform:rotate(360deg)}100%{transform:rotate(0deg)}}
+@keyframes planetAtmoPulse{0%,100%{opacity:.78;box-shadow:0 0 18px rgba(83,229,232,.26)}50%{opacity:1;box-shadow:0 0 28px rgba(122,245,248,.5)}}
+.planet-svg{width:66px;height:66px;overflow:visible;filter:drop-shadow(0 0 14px rgba(100,190,255,.45));animation:planetGlow 4.5s ease-in-out infinite alternate}
+@keyframes planetGlow{0%{filter:drop-shadow(0 0 10px rgba(100,190,255,.35))}100%{filter:drop-shadow(0 0 18px rgba(134,249,252,.58))}}
 .planet-clouds{animation:cloudDrift 14s linear infinite;transform-origin:center}
 @keyframes cloudDrift{0%{transform:translateX(-4px)}50%{transform:translateX(4px)}100%{transform:translateX(-4px)}}
 
@@ -334,46 +377,73 @@ h1 em{
 .rocket.is-landed .rocket-flame{opacity:0 !important;animation:none}
 @keyframes flameFlicker{0%{transform:scaleY(.85) scaleX(.95);opacity:.85}100%{transform:scaleY(1.22) scaleX(1.06);opacity:1}}
 
-.baro-right{display:flex;align-items:center;gap:16px;position:relative;z-index:3;flex:1;justify-content:flex-end}
-.baro-info{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:flex-end}
+.baro-right{display:flex;align-items:center;gap:16px;position:relative;z-index:3;grid-column:1;grid-row:2;align-self:start;justify-content:flex-start}
+.baro-info{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:flex-start}
 .baro-info .baro-loc{font-size:13.5px;color:#b8c8dc;font-weight:600}
 .baro-info .baro-loc strong{color:var(--gold-bright);font-weight:700;text-shadow:0 0 8px rgba(255,215,0,.35)}
 .baro-timer{font-family:'Orbitron',sans-serif;font-size:13px;font-weight:700;color:var(--gold-bright);font-variant-numeric:tabular-nums;letter-spacing:0.6px;text-shadow:0 0 10px rgba(255,215,0,.45)}
 
-/* ===== COMPACT LIVE NEWS BROADCAST STRIP ===== */
-.broadcast-strip{
-  flex:none;display:flex;align-items:stretch;
-  border:1px solid rgba(83,229,232,.28);border-radius:9px;overflow:hidden;
-  background:linear-gradient(145deg,rgba(12,26,35,.97),rgba(6,13,20,.98));
-  min-height:44px;
-  box-shadow:0 3px 12px rgba(0,0,0,.4), inset 0 1px 0 rgba(83,229,232,.1);
+/* ===== TENNO OFFERS & NEWS STRIP (giveaways, deals, drops, news; beside Baro) ===== */
+.deals-strip{
+  --dl:#7be7a2;
+  display:flex;align-items:stretch;min-width:0;height:92px;overflow:hidden;position:relative;
+  border:1px solid rgba(123,231,162,.32);border-radius:10px;
+  background:
+    radial-gradient(ellipse at 85% 20%, rgba(123,231,162,.12), transparent 55%),
+    linear-gradient(145deg, rgba(10,26,24,.97), rgba(6,13,16,.98));
+  box-shadow:0 4px 16px rgba(0,0,0,.5), inset 0 1px 0 rgba(123,231,162,.12);
 }
-.broadcast-header{
-  font-family:'Orbitron',sans-serif;flex:none;display:flex;align-items:center;gap:7px;padding:0 13px;
-  background:linear-gradient(135deg, rgba(83,229,232,.16), rgba(83,229,232,.04));
-  border-right:1px solid rgba(83,229,232,.24);
-  font-size:10.5px;font-weight:700;letter-spacing:1.8px;color:var(--accent-bright);text-transform:uppercase;
+.deals-header{
+  flex:none;display:flex;flex-direction:column;justify-content:center;gap:3px;padding:0 12px;
+  font-family:'Orbitron',sans-serif;font-size:9.5px;font-weight:700;letter-spacing:1.5px;color:var(--dl);line-height:1.25;
+  background:linear-gradient(135deg, rgba(123,231,162,.16), rgba(123,231,162,.03));
+  border-right:1px solid rgba(123,231,162,.24);
 }
-.broadcast-header .pulse{width:8px;height:8px;border-radius:50%;background:var(--accent-bright);animation:pulseRing 1.5s infinite}
-@keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(83,229,232,.6)}70%{box-shadow:0 0 0 8px rgba(83,229,232,0)}100%{box-shadow:0 0 0 0 rgba(83,229,232,0)}}
-.broadcast-body{flex:1;min-width:0;position:relative;overflow:hidden;display:flex;align-items:center;padding:5px 14px}
-.broadcast-slide{display:none;width:100%;min-width:0;animation:slideFadeIn .35s ease both}
-.broadcast-slide.active{display:block}
-@keyframes slideFadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
-.bc-head{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;min-width:0}
-.bc-tag{
-  font-family:'Orbitron',sans-serif;display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;
-  color:var(--accent-bright);background:rgba(83,229,232,.14);padding:1px 7px;border-radius:3px;
-  border:1px solid rgba(83,229,232,.3);flex-shrink:0;
+.deals-header .pulse{width:8px;height:8px;border-radius:50%;background:var(--dl);animation:pulseRingGreen 1.6s infinite;margin-bottom:2px}
+@keyframes pulseRingGreen{0%{box-shadow:0 0 0 0 rgba(123,231,162,.6)}70%{box-shadow:0 0 0 8px rgba(123,231,162,0)}100%{box-shadow:0 0 0 0 rgba(123,231,162,0)}}
+.deals-body{flex:1;min-width:0;display:flex;align-items:stretch;padding:7px 12px;overflow:hidden}
+.dl-slide{display:none;width:100%;height:100%;min-width:0;gap:12px;align-items:center;animation:slideFadeIn .4s ease both}
+.dl-slide.active{display:flex}
+.dl-thumb{flex:none;width:136px;height:78px;border-radius:7px;overflow:hidden;border:1px solid rgba(123,231,162,.35);background:rgba(255,255,255,.04);box-shadow:0 2px 10px rgba(0,0,0,.45)}
+.dl-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.dl-content{flex:1 1 40%;min-width:0;display:flex;flex-direction:column;gap:3px}
+.dl-slide.has-detail .dl-content{flex:0 1 38%}
+.dl-detail{display:none;flex:1 1 62%;min-width:0;align-self:stretch;max-height:100%;overflow-y:auto;scrollbar-width:none;
+  padding:1px 2px 1px 14px;border-left:1px solid rgba(123,231,162,.24);
+  font-size:12.5px;line-height:1.4;font-weight:500;color:#d3e6ee;white-space:pre-line;overflow-wrap:anywhere}
+.dl-detail::-webkit-scrollbar{display:none}
+.dl-slide.has-detail .dl-detail{display:block}
+.dl-detail.loading{color:var(--muted);font-style:italic}
+a.dl-title{color:var(--txt);text-decoration:none}
+a.dl-title:hover{text-decoration:underline;text-decoration-color:rgba(123,231,162,.6)}
+.dl-head{display:flex;align-items:center;gap:8px;min-width:0}
+.dl-tag{
+  font-family:'Orbitron',sans-serif;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;flex-shrink:0;
+  padding:1px 7px;border-radius:3px;color:var(--dl);background:rgba(123,231,162,.14);border:1px solid rgba(123,231,162,.38);
 }
-.bc-title{font-size:14.5px;font-weight:700;color:var(--txt);line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
-.bc-date{font-family:'Orbitron',sans-serif;font-size:10px;color:var(--muted);flex-shrink:0;letter-spacing:.6px}
-.broadcast-dots{flex:none;display:flex;align-items:center;gap:5px;padding:0 12px;border-left:1px solid rgba(83,229,232,.2)}
-.broadcast-dots .bd{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.2);transition:all .3s;cursor:pointer}
-.broadcast-dots .bd.active{background:var(--accent-bright);box-shadow:0 0 8px var(--accent-bright);transform:scale(1.3)}
+.dl-tag.deal,.dl-tag.darvo,.dl-tag.prime{color:var(--gold-bright);background:rgba(255,215,0,.14);border-color:rgba(255,215,0,.4)}
+.dl-tag.dlc,.dl-tag.skin{color:#e6c6ff;background:rgba(215,158,255,.16);border-color:rgba(215,158,255,.42)}
+.dl-tag.drops,.dl-tag.news{color:var(--accent-bright);background:rgba(83,229,232,.13);border-color:rgba(83,229,232,.36)}
+.dl-ends{font-family:'Orbitron',sans-serif;font-size:9.5px;color:var(--muted);letter-spacing:.5px;white-space:nowrap;text-transform:uppercase}
+.dl-title{font-size:13px;font-weight:700;color:var(--txt);line-height:1.2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.dl-foot{display:flex;align-items:center;gap:10px;font-size:11.5px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden}
+.dl-foot s{opacity:.7}
+.dl-free{color:var(--dl);font-weight:700}
+.dl-link{color:var(--dl);text-decoration:none;font-weight:700;letter-spacing:.3px}
+.dl-link:hover{text-decoration:underline;color:var(--gold-bright)}
+.dl-dots{flex:none;display:grid;grid-template-columns:repeat(2,6px);gap:6px;align-content:center;padding:0 10px;border-left:1px solid rgba(123,231,162,.2)}
+.dl-dots .bd{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.2);transition:all .3s;cursor:pointer}
+.dl-dots .bd.active{background:var(--dl);box-shadow:0 0 8px var(--dl);transform:scale(1.3)}
 
-/* ===== 4x2 MAIN PANELS + WORLD CYCLES WITH SUBTLE SPACE ANIMATION ===== */
-.content{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr auto;gap:8px;flex:1;min-height:0}
+/* ===== DARVO ITEM PICTURE ===== */
+.tc-thumb{display:none;flex:none;width:54px;height:54px;border-radius:7px;overflow:hidden;background:rgba(255,215,0,.07);border:1px solid rgba(255,215,0,.32);margin-left:4px}
+.tc-thumb.has{display:block}
+.tc-thumb img{width:100%;height:100%;object-fit:contain;display:block}
+
+@keyframes slideFadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+/* ===== MAIN PANELS (tall bounties column + 3x2 grid) ===== */
+.content{display:grid;grid-template-columns:1.25fr repeat(3,1fr);grid-template-rows:auto minmax(220px,1fr) minmax(220px,1fr);gap:8px;flex:1;min-height:0}
 .panel{
   --p-accent:var(--accent-bright);
   min-height:0;overflow:hidden;
@@ -390,7 +460,8 @@ h1 em{
     inset 0 1px 0 rgba(134,249,252,.13),
     inset 0 -1px 0 rgba(0,0,0,.5),
     0 6px 20px rgba(0,0,0,.45);
-  transition:border-color .3s, box-shadow .3s, transform .25s;
+  transition:border-color .3s, transform .25s;
+  animation:panelFadeIn .6s ease both, panelBreath 6s ease-in-out infinite;
 }
 
 /* Subtle internal starfield animation in every panel */
@@ -407,6 +478,19 @@ h1 em{
 }
 @keyframes panelSpaceDrift{0%{background-position:0 0}100%{background-position:-220px -180px}}
 @keyframes panelSpacePulse{0%,100%{opacity:.28}50%{opacity:.55}}
+@keyframes panelFadeIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes panelBreath{0%,100%{box-shadow:inset 0 1px 0 rgba(134,249,252,.13),inset 0 -1px 0 rgba(0,0,0,.5),0 6px 20px rgba(0,0,0,.45),0 0 0 rgba(83,229,232,0)}50%{box-shadow:inset 0 1px 0 rgba(134,249,252,.18),inset 0 -1px 0 rgba(0,0,0,.5),0 8px 28px rgba(0,0,0,.5),0 0 20px rgba(83,229,232,.13)}}
+/* Staggered panel entrance + offset breathing phases */
+.content > .panel:nth-child(1){animation-delay:.05s,0s}
+.content > .panel:nth-child(2){animation-delay:.15s,1s}
+.content > .panel:nth-child(3){animation-delay:.25s,2s}
+.content > .panel:nth-child(4){animation-delay:.35s,3s}
+.content > .panel:nth-child(5){animation-delay:.45s,1.5s}
+.content > .panel:nth-child(6){animation-delay:.55s,4s}
+.content > .panel:nth-child(7){animation-delay:.65s,.5s}
+.content > .panel:nth-child(8){animation-delay:.75s,2.5s}
+.content > .panel:nth-child(9){animation-delay:.85s,3.5s}
+.content > .panel:nth-child(10){animation-delay:.95s,5s}
 
 .panel > h2, .panel > .entries{position:relative;z-index:1}
 
@@ -440,12 +524,19 @@ h1 em{
 }
 .panel:hover{
   transform:translateY(-1px);
-  border-color:color-mix(in srgb, var(--p-accent) 60%, transparent);
+  border-color:rgba(83,229,232,.55);
   box-shadow:
     inset 0 1px 0 rgba(255,255,255,.16),
     0 10px 26px rgba(0,0,0,.52),
-    0 0 24px color-mix(in srgb, var(--p-accent) 22%, transparent);
+    0 0 24px rgba(83,229,232,.18);
 }
+.steel-panel:hover{border-color:rgba(255,77,109,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 26px rgba(0,0,0,.52),0 0 24px rgba(255,77,109,.18)}
+.storm-panel:hover{border-color:rgba(93,169,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 26px rgba(0,0,0,.52),0 0 24px rgba(93,169,255,.18)}
+.arch-panel:hover{border-color:rgba(215,158,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 26px rgba(0,0,0,.52),0 0 24px rgba(215,158,255,.18)}
+.arb-panel:hover{border-color:rgba(255,159,67,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 26px rgba(0,0,0,.52),0 0 24px rgba(255,159,67,.18)}
+.fiss-panel:hover{border-color:rgba(74,222,128,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 26px rgba(0,0,0,.52),0 0 24px rgba(74,222,128,.18)}
+.inv-panel:hover{border-color:rgba(255,107,214,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 26px rgba(0,0,0,.52),0 0 24px rgba(255,107,214,.18)}
+.bounty-panel:hover{border-color:rgba(110,231,200,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 26px rgba(0,0,0,.52),0 0 24px rgba(110,231,200,.18)}
 .panel::before{
   content:"";position:absolute;left:14px;top:0;width:48px;height:2px;z-index:2;
   background:linear-gradient(90deg, var(--gold-bright), transparent);
@@ -457,7 +548,7 @@ h1 em{
   opacity:.95;
   animation:panelEdgeGlow 4s ease-in-out infinite;
 }
-@keyframes panelEdgeGlow{0%,100%{opacity:.6}50%{opacity:1}}
+@keyframes panelEdgeGlow{0%,100%{opacity:.5;width:72px}50%{opacity:1;width:130px}}
 
 .panel h2{
   font-family:'Orbitron',sans-serif;
@@ -527,8 +618,14 @@ h1 em{
 .arch-panel .entry{background:rgba(17,13,30,.64);border-color:rgba(215,158,255,.15);border-left-color:rgba(215,158,255,.45)}
 .arch-panel .entry:hover{background:rgba(215,158,255,.1);border-color:rgba(215,158,255,.36);border-left-color:var(--violet)}
 
-.entry b{font-size:14px;line-height:1.25;display:block;color:var(--txt);font-weight:700}
-.entry small{font-size:12px;line-height:1.3;color:var(--muted);display:block;margin-top:2px;font-weight:500}
+.entry-head{display:flex;align-items:center;gap:7px;min-width:0}
+.row-num{flex:none;font-family:'Orbitron',sans-serif;font-size:9.5px;font-weight:700;padding:1px 6px;border-radius:4px;color:var(--p-accent);background:rgba(83,229,232,.16);border:1px solid rgba(83,229,232,.38)}
+.fiss-panel .row-num{color:#4ade80;background:rgba(74,222,128,.16);border-color:rgba(74,222,128,.38)}
+.steel-panel .row-num{color:#ff6b86;background:rgba(255,77,109,.16);border-color:rgba(255,77,109,.38)}
+.storm-panel .row-num{color:#5da9ff;background:rgba(93,169,255,.16);border-color:rgba(93,169,255,.38)}
+.inv-panel .row-num{color:#ff6bd6;background:rgba(255,107,214,.16);border-color:rgba(255,107,214,.38)}
+.entry b{font-size:15.5px;line-height:1.25;display:block;color:var(--txt);font-weight:700}
+.entry small{font-size:13.5px;line-height:1.32;color:var(--muted);display:block;margin-top:2px;font-weight:500}
 .entry .reward{color:var(--gold-bright);font-weight:700}
 .steel-panel .entry .reward{color:#ff8ea3}
 .storm-panel .entry .reward{color:#9bceff}
@@ -549,23 +646,162 @@ h1 em{
 .tag-badge.next{background:rgba(83,229,232,.14);color:var(--accent-bright);border:1px solid rgba(83,229,232,.34)}
 .tag-badge.deep{background:rgba(255,215,0,.18);color:var(--gold-bright);border:1px solid rgba(255,215,0,.4)}
 .tag-badge.temporal{background:rgba(215,158,255,.18);color:#e6c6ff;border:1px solid rgba(215,158,255,.42)}
-.tag-head b{font-size:13.5px;display:inline}
+.tag-head b{font-size:15px;display:inline}
+.tag-right{margin-left:auto;flex-shrink:0;font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;letter-spacing:.9px;padding:2px 9px;border-radius:5px;text-transform:uppercase;color:#ffd700;background:rgba(255,215,0,.18);border:1px solid rgba(255,215,0,.44);box-shadow:0 0 10px rgba(255,215,0,.22)}
+.tag-right.tier-S{color:#65e6ad;background:rgba(101,230,173,.18);border-color:rgba(101,230,173,.44);box-shadow:0 0 8px rgba(101,230,173,.22)}
+.tag-right.tier-A{color:#86f9fc;background:rgba(83,229,232,.18);border-color:rgba(83,229,232,.44)}
+.tag-right.tier-B{color:#ffd700;background:rgba(255,215,0,.16);border-color:rgba(255,215,0,.4)}
+.tag-right.tier-C{color:#ff9f43;background:rgba(255,159,67,.16);border-color:rgba(255,159,67,.4)}
+.tag-right.tier-D,.tag-right.tier-F{color:#ff6b86;background:rgba(255,77,109,.16);border-color:rgba(255,77,109,.4)}
+
+/* ===== PANEL COLOUR THEMES: FISSURES (emerald) · INVASIONS (magenta) · ARBITRATION (orange) ===== */
+.panel.fiss-panel{
+  --p-accent:#4ade80;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(74,222,128,.12), transparent 48%),
+    linear-gradient(155deg, rgba(11,28,22,.95), rgba(6,13,12,.98));
+  border-color:rgba(74,222,128,.28);
+}
+.fiss-panel h2{border-image:linear-gradient(90deg, rgba(74,222,128,.5), rgba(83,229,232,.2), rgba(74,222,128,.05)) 1}
+.fiss-panel h2 .title-text{background:linear-gradient(90deg, #6df0a0, #d8fbe5, #34c76c);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.panel.fiss-panel h2 small{color:#9bf0bd;background:rgba(74,222,128,.12);border-color:rgba(74,222,128,.35)}
+.fiss-panel .entry{background:rgba(9,24,18,.64);border-color:rgba(74,222,128,.14);border-left-color:rgba(74,222,128,.45)}
+.fiss-panel .entry:hover{background:rgba(74,222,128,.1);border-color:rgba(74,222,128,.38);border-left-color:#4ade80}
+.fiss-panel .entry .reward{color:#9bf0bd}
+.panel.inv-panel{
+  --p-accent:#ff6bd6;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(255,107,214,.12), transparent 48%),
+    linear-gradient(155deg, rgba(32,13,30,.95), rgba(13,7,15,.98));
+  border-color:rgba(255,107,214,.28);
+}
+.inv-panel h2{border-image:linear-gradient(90deg, rgba(255,107,214,.5), rgba(83,229,232,.2), rgba(255,107,214,.05)) 1}
+.inv-panel h2 .title-text{background:linear-gradient(90deg, #ff8fe0, #ffe0f6, #ff4fc9);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.panel.inv-panel h2 small{color:#ffa6e8;background:rgba(255,107,214,.12);border-color:rgba(255,107,214,.35)}
+.inv-panel .entry{background:rgba(26,11,24,.64);border-color:rgba(255,107,214,.14);border-left-color:rgba(255,107,214,.45)}
+.inv-panel .entry:hover{background:rgba(255,107,214,.1);border-color:rgba(255,107,214,.38);border-left-color:#ff6bd6}
+.inv-panel .entry .reward{color:#ffa6e8}
+.panel.arb-panel{
+  --p-accent:#ff9f43;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(255,159,67,.12), transparent 48%),
+    linear-gradient(155deg, rgba(32,20,11,.95), rgba(14,9,7,.98));
+  border-color:rgba(255,159,67,.28);
+}
+.arb-panel h2{border-image:linear-gradient(90deg, rgba(255,159,67,.5), rgba(83,229,232,.2), rgba(255,159,67,.05)) 1}
+.arb-panel h2 .title-text{background:linear-gradient(90deg, #ffb066, #ffe6c9, #ff8a1f);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.panel.arb-panel h2 small{color:#ffc08a;background:rgba(255,159,67,.12);border-color:rgba(255,159,67,.35)}
+.arb-panel .entry{background:rgba(27,17,10,.64);border-color:rgba(255,159,67,.14);border-left-color:rgba(255,159,67,.45)}
+.arb-panel .entry:hover{background:rgba(255,159,67,.1);border-color:rgba(255,159,67,.38);border-left-color:#ff9f43}
+.arb-panel .entry .reward{color:#ffc08a}
+#arbitration .entry.arb-now{
+  background:linear-gradient(135deg, rgba(255,159,67,.15), rgba(83,229,232,.05));
+  border-color:rgba(255,159,67,.4);border-left:3px solid #ff9f43;
+}
+#arbitration .tag-badge.now{background:rgba(255,159,67,.22);color:#ffc08a;border-color:rgba(255,159,67,.5);box-shadow:0 0 8px rgba(255,159,67,.22)}
 
 /* ===== WORLD CYCLES PANEL ===== */
-.panel.cycles-panel{grid-column:span 4;padding:7px 12px}
-.panel.cycles-panel h2{margin-bottom:5px;padding-bottom:4px}
-.cycles-panel .entries{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-content:start;overflow:visible}
+.cycles-row{grid-column:span 3;display:grid;grid-template-columns:calc((100% - 16px) * 2 / 3 + 8px) 1fr;gap:8px;align-items:stretch}
+.cycles-row > .top-card{min-height:48px;padding:6px 11px}
+.panel.cycles-panel{flex-direction:row;align-items:center;gap:10px;padding:5px 12px;min-width:0}
+.panel.cycles-panel h2{margin:0;padding:0 12px 0 0;flex:none;width:86px;font-size:10.5px;display:block;line-height:1.25;border:none;border-image:none;border-right:1px solid rgba(83,229,232,.22)}
+.panel.cycles-panel h2 small{display:none}
+.cycles-panel .entries{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px 0;align-content:center;overflow:visible;flex:1;min-width:0}
 .cycles-panel .entry{
-  margin-bottom:0;padding:5px 9px;
-  background:linear-gradient(145deg,rgba(14,29,39,.88),rgba(7,15,23,.94));
-  border:1px solid rgba(83,229,232,.18);
-  border-top:2px solid rgba(83,229,232,.42);
-  border-left:1px solid rgba(83,229,232,.18);
-  border-radius:8px;
+  margin-bottom:0;padding:2px 14px;
+  background:none;box-shadow:none;border:none;border-radius:0;transform:none;
 }
-.cycles-panel .entry:hover{border-top-color:var(--gold-bright);border-color:rgba(83,229,232,.4)}
-.cycles-panel .entry b{font-family:'Orbitron',sans-serif;font-size:10.5px;letter-spacing:1.1px;color:var(--accent-bright)}
-.cycles-panel .entry small{font-size:11.5px;margin-top:1px}
+.cycles-panel .entry + .entry{border-left:2px solid rgba(83,229,232,.32)}
+.cycles-panel .entry:hover{background:none;box-shadow:none;transform:none;border-color:rgba(83,229,232,.32)}
+.cycles-panel .cyc-entry{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cyc-l{display:flex;flex-direction:column;min-width:0;gap:3px}
+.cycles-panel .cyc-l b{font-size:12px;letter-spacing:1.1px;line-height:1.1}
+.cycles-panel .cyc-l small{font-size:14.5px;font-weight:700;color:var(--txt);line-height:1.1;letter-spacing:.3px}
+.cyc-r{flex:none;font-family:'Orbitron',sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.4px;color:var(--gold-bright);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.cycles-panel .entry b{font-family:'Orbitron',sans-serif;font-size:10px;letter-spacing:1px;color:var(--accent-bright)}
+.cycles-panel .entry small{font-size:11px;margin-top:0;line-height:1.15}
+
+/* ===== BOUNTIES: HOLDFASTS · CAVIA · THE HEX ===== */
+.panel.bounty-panel{
+  --p-accent:#6ee7c8;grid-row:span 3;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(110,231,200,.1), transparent 48%),
+    radial-gradient(circle at 0% 100%, rgba(255,138,92,.07), transparent 45%),
+    linear-gradient(155deg, rgba(12,26,32,.95), rgba(6,11,18,.98));
+  border-color:rgba(110,231,200,.28);
+}
+.bounty-panel h2{border-image:linear-gradient(90deg, rgba(110,231,200,.5), rgba(93,169,255,.2), rgba(255,138,92,.12)) 1}
+.bty-grid{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(3,minmax(0,1fr));gap:8px;flex:1;min-height:0;position:relative;z-index:1}
+.bty-col{
+  --c:#6ee7c8;
+  display:flex;flex-direction:column;min-height:0;overflow:hidden;
+  background:linear-gradient(160deg, rgba(8,15,24,.9), rgba(6,11,18,.92));
+  border:1px solid rgba(110,231,200,.32);
+  border-top:2px solid var(--c);border-radius:9px;
+}
+.bty-col.hf{--c:#5da9ff; border-color:rgba(93,169,255,.32); background:linear-gradient(160deg,rgba(14,22,42,.92),rgba(6,11,18,.92));}
+.bty-col.cv{--c:#6ee7a8; border-color:rgba(110,231,168,.32); background:linear-gradient(160deg,rgba(10,26,22,.92),rgba(6,11,18,.92));}
+.bty-col.hx{--c:#ff8a5c; border-color:rgba(255,138,92,.32); background:linear-gradient(160deg,rgba(32,18,10,.92),rgba(14,8,6,.92));}
+.bty-col.hf .bty-name,.bty-col.hf .bty-time,.bty-col.hf .bty-num{color:#5da9ff}
+.bty-col.hf .bty-job{border-left-color:rgba(93,169,255,.6)}
+.bty-col.hf .bty-head{border-bottom-color:rgba(93,169,255,.24)}
+.bty-col.hf .bty-time{background:rgba(93,169,255,.14);border-color:rgba(93,169,255,.38)}
+.bty-col.hf .bty-num{background:rgba(93,169,255,.16);border-color:rgba(93,169,255,.38)}
+.bty-col.hf .bty-name{text-shadow:0 0 10px rgba(93,169,255,.4)}
+.bty-col.cv .bty-name,.bty-col.cv .bty-time,.bty-col.cv .bty-num{color:#6ee7a8}
+.bty-col.cv .bty-job{border-left-color:rgba(110,231,168,.6)}
+.bty-col.cv .bty-head{border-bottom-color:rgba(110,231,168,.24)}
+.bty-col.cv .bty-time{background:rgba(110,231,168,.14);border-color:rgba(110,231,168,.38)}
+.bty-col.cv .bty-num{background:rgba(110,231,168,.16);border-color:rgba(110,231,168,.38)}
+.bty-col.cv .bty-name{text-shadow:0 0 10px rgba(110,231,168,.4)}
+.bty-col.hx .bty-name,.bty-col.hx .bty-time,.bty-col.hx .bty-num{color:#ff8a5c}
+.bty-col.hx .bty-job{border-left-color:rgba(255,138,92,.6)}
+.bty-col.hx .bty-head{border-bottom-color:rgba(255,138,92,.24)}
+.bty-col.hx .bty-time{background:rgba(255,138,92,.14);border-color:rgba(255,138,92,.38)}
+.bty-col.hx .bty-num{background:rgba(255,138,92,.16);border-color:rgba(255,138,92,.38)}
+.bty-col.hx .bty-name{text-shadow:0 0 10px rgba(255,138,92,.4)}
+.bty-head{
+  flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;
+  border-bottom:1px solid rgba(110,231,200,.24);
+}
+.bty-name{font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.4px;color:var(--c);text-shadow:0 0 10px rgba(110,231,200,.4)}
+.bty-name small{font-family:'Rajdhani',sans-serif;font-size:11px;letter-spacing:.6px;color:var(--muted);margin-left:6px;font-weight:600}
+.bty-time{
+  font-family:'Orbitron',sans-serif;font-size:10px;font-weight:700;letter-spacing:.5px;font-variant-numeric:tabular-nums;
+  color:var(--c);background:rgba(110,231,200,.14);
+  border:1px solid rgba(110,231,200,.38);padding:2px 8px;border-radius:6px;white-space:nowrap;
+}
+.bty-viewport{flex:1;min-height:0;overflow:hidden;position:relative;padding:7px 8px 0}
+.bty-track.scrolling{animation:btyScroll var(--dur,40s) linear infinite}
+.bty-viewport:hover .bty-track{animation-play-state:paused}
+@keyframes btyScroll{0%{transform:translateY(0)}100%{transform:translateY(-50%)}}
+.bty-job{
+  margin-bottom:7px;padding:6px 9px;border-radius:7px;
+  background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-left:3px solid var(--c);
+}
+.bty-top{display:flex;align-items:center;gap:7px;min-width:0}
+.bty-num{
+  flex:none;font-family:'Orbitron',sans-serif;font-size:9.5px;font-weight:700;color:var(--c);
+  background:rgba(110,231,200,.16);border:1px solid rgba(110,231,200,.38);
+  padding:1px 6px;border-radius:4px;
+}
+.bty-type{flex:1;min-width:0;font-size:14.5px;font-weight:700;color:var(--txt);line-height:1.2}
+.bty-vault{
+  flex:none;font-family:'Orbitron',sans-serif;font-size:8.5px;font-weight:700;letter-spacing:.8px;
+  color:var(--gold-bright);background:rgba(255,215,0,.16);border:1px solid rgba(255,215,0,.42);padding:1px 6px;border-radius:4px;
+}
+.bty-meta{margin-top:3px;font-size:13px;color:var(--muted);font-weight:600;line-height:1.25}
+.bty-meta b{color:var(--c);font-weight:700}
+.bty-rewards{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.bty-chip{
+  font-size:10.8px;font-weight:600;line-height:1.15;color:var(--txt);
+  padding:1px 6px;border-radius:4px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+}
+.bty-chip.r-uncommon{border-color:rgba(190,205,225,.45);color:#dbe6f5}
+.bty-chip.r-rare{border-color:rgba(255,215,0,.5);color:var(--gold-bright);background:rgba(255,215,0,.08)}
+.bty-chip.r-legendary{border-color:rgba(215,158,255,.55);color:#e6c6ff;background:rgba(215,158,255,.1)}
+.bty-empty{padding:14px 10px;color:var(--muted);font-size:12.5px;text-align:center}
+.bty-empty small{font-size:11px;opacity:.8}
 
 /* ===== AUTOSCROLL PANELS ===== */
 .panel.autoscroll-panel .entries{overflow:hidden;position:relative;flex:1;min-height:0}
@@ -576,35 +812,59 @@ h1 em{
 
 @media(max-width:1280px){
   .top-cards{grid-template-columns:repeat(3,1fr)}
-  .content{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(4,1fr) auto}
-  .panel.cycles-panel{grid-column:span 2}
-  .cycles-panel .entries{grid-template-columns:repeat(3,1fr)}
+  .content{grid-template-columns:repeat(2,1fr);grid-template-rows:auto minmax(300px,1.5fr) repeat(3,minmax(150px,1fr))}
+  .panel.bounty-panel{grid-column:span 2;grid-row:auto}
+  .cycles-row{grid-column:span 2;grid-template-columns:1fr 260px}
+  .bty-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none}
+  .cycles-panel .entries{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cycles-panel .entry:nth-child(3n+1){border-left:none}
+}
+@media(max-height:860px) and (min-width:901px){
+  .screen{height:auto;min-height:100vh}
+  html,body{overflow:auto}
 }
 @media(max-width:900px){
   .screen{padding:10px;overflow-y:auto;height:auto;min-height:100vh}
   html,body{overflow:auto}
-  header{height:auto;flex-wrap:wrap;gap:8px}
+  header{height:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
   .top-cards,.content{grid-template-columns:1fr}
-  .panel.cycles-panel{grid-column:span 1}
-  .cycles-panel .entries{grid-template-columns:repeat(2,1fr)}
+  .panel.bounty-panel{grid-column:span 1}
+  .cycles-row{grid-column:span 1;grid-template-columns:1fr}
+  .content{grid-template-rows:none}
+  .bty-grid{grid-template-columns:1fr;grid-template-rows:none}
+  .bty-col{height:340px}
+  .cycles-panel .entries{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cycles-panel .entry:nth-child(3n+1){border-left:2px solid rgba(83,229,232,.32)}
+  .cycles-panel .entry:nth-child(odd){border-left:none}
+  .panel.cycles-panel{flex-direction:column;align-items:stretch}
+  .panel.cycles-panel h2{width:auto;border-right:none}
   h1 .wf{font-size:24px;letter-spacing:3px}
   h1 em{font-size:16px;letter-spacing:2px}
-  .baro-strip{flex-direction:column;gap:6px;padding:8px 14px}
+  .baro-row{grid-template-columns:1fr}
+  .baro-strip{display:flex;flex-direction:column;gap:6px;padding:8px 14px}
   .baro-left,.baro-right{flex:none;width:100%;justify-content:center}
-  .bc-title{white-space:normal}
+  .orbit-stage{grid-column:auto;grid-row:auto}
+  .dl-thumb{width:108px;height:66px}
+  .deals-strip{height:auto;min-height:104px}
 }
+  93%{opacity:.3}95%{opacity:.85}97%{opacity:.4}99%{opacity:.9}}
 </style>
 </head>
 <body>
 <div class="space-bg" aria-hidden="true"></div>
 <div class="screen">
   <header>
+    <div class="head-build" id="headBuild">
+      <div class="hb-label">WORLD BUILD</div>
+      <div class="hb-val" id="kBuild">CONNECTING</div>
+      <div class="hb-sub" id="buildPlatform">PC · WORLDSTATE</div>
+    </div>
     <div class="brand">
       <div class="orokin-crest" aria-hidden="true"></div>
       <h1>
         <span class="wf">WARFRAME</span>
         <span class="sep">◈</span>
-        <em>LIVE UPDATES</em>
+        <em>DASHBOARD</em>
       </h1>
     </div>
     <div class="headright">
@@ -617,12 +877,23 @@ h1 em{
   <!-- ===== DARVO · PRIME RESURGENCE (VIOLET) · ARCHON HUNT · WORLD EVENTS · WORLD BUILD ===== -->
   <div class="top-cards">
     <div class="top-card darvo-card">
+      <div class="tc-thumb" id="darvoThumb"><img id="darvoImg" alt="" referrerpolicy="no-referrer"></div>
       <div class="tc-meta">
         <div class="tc-label">DARVO'S DEAL</div>
         <div class="tc-main" id="darvoItem">Checking Darvo's stock...</div>
         <div class="tc-sub" id="darvoDetail">Relay market feed</div>
       </div>
       <div class="tc-pill" id="darvoPill">--</div>
+    </div>
+
+    <div class="top-card sortie-card" id="sortieCard">
+      <div class="tc-meta">
+        <div class="tc-label">DAILY SORTIE</div>
+        <div class="sw-viewport" id="sortieViewport">
+          <div class="sw-slide active"><div class="tc-main">Checking Lotus...</div><div class="tc-sub">Daily sortie missions</div></div>
+        </div>
+      </div>
+      <div class="tc-pill" id="sortiePill">--</div>
     </div>
 
     <div class="top-card resurgence-card">
@@ -643,24 +914,19 @@ h1 em{
       <div class="tc-pill" id="archonPill">--</div>
     </div>
 
-    <div class="top-card events-card">
+    <div class="top-card events-card" id="eventsCard">
       <div class="tc-meta">
         <div class="tc-label">WORLD EVENTS</div>
-        <div class="tc-main" id="eventsMain">Scanning Origin System...</div>
-        <div class="tc-sub" id="eventsDetail">Active tactical events</div>
+        <div class="sw-viewport" id="eventsViewport">
+          <div class="sw-slide active"><div class="tc-main">Scanning Origin System...</div><div class="tc-sub">Active tactical events</div></div>
+        </div>
       </div>
       <div class="tc-pill" id="eventsPill">0</div>
     </div>
 
-    <div class="top-card build-card">
-      <div class="tc-meta">
-        <div class="tc-label">WORLD BUILD</div>
-        <div class="tc-main" id="kBuild">CONNECTING</div>
-        <div class="tc-sub" id="buildPlatform">PC · WORLDSTATE</div>
-      </div>
-    </div>
   </div>
 
+  <div class="baro-row">
   <!-- ===== BARO STRIP — ANIMATED SPACE + SYNCED ROCKET + LOCATION PLANETS ===== -->
   <div class="baro-strip" id="baroStrip">
     <div class="baro-nebula"></div>
@@ -721,76 +987,77 @@ h1 em{
     </div>
   </div>
 
-  <!-- ===== COMPACT LIVE NEWS BROADCAST STRIP ===== -->
-  <div class="broadcast-strip">
-    <div class="broadcast-header"><span class="pulse"></span>BROADCAST</div>
-    <div class="broadcast-body" id="broadcastBody">
-      <div class="broadcast-slide active">
-        <div class="bc-head">
-          <span class="bc-tag">ORIGIN NEWS</span>
-          <div class="bc-title">Connecting to Origin System news feed...</div>
-        </div>
-      </div>
+  <!-- ===== TENNO OFFERS &amp; NEWS: giveaways, deals, drops, news (beside Baro) ===== -->
+  <div class="deals-strip" id="dealsStrip">
+    <div class="deals-header"><span class="pulse"></span><span>TENNO</span><span>OFFERS</span><span>&amp; NEWS</span></div>
+    <div class="deals-body" id="dealsBody">
+      <div class="dl-slide active"><div class="dl-content"><div class="dl-title">Scanning for offers, giveaways and news...</div></div></div>
     </div>
-    <div class="broadcast-dots" id="broadcastDots">
-      <div class="bd active"></div>
-    </div>
+    <div class="dl-dots" id="dealsDots"></div>
+  </div>
   </div>
 
-  <!-- ===== 4x2 MAIN PANELS + WORLD CYCLES ===== -->
+  <!-- ===== MAIN PANELS ===== -->
   <div class="content">
-    <section class="panel">
+    <!-- ===== BOUNTIES: HOLDFASTS · CAVIA · THE HEX (tall vertical panel, spans all 3 rows) ===== -->
+    <section class="panel bounty-panel">
       <div class="panel-space" aria-hidden="true"></div>
-      <h2><span class="title-text">01 / ALERTS</span> <small>ACTIVE OPS</small></h2>
-      <div class="entries" id="alerts"></div>
+      <h2><span class="title-text">BOUNTIES</span> <small>HOLDFASTS · CAVIA · THE HEX</small></h2>
+      <div class="bty-grid" id="bounties"></div>
     </section>
 
-    <section class="panel autoscroll-panel">
+    <!-- ===== WORLD CYCLES + ALERTS (aligned to Fissure Normal + Steel Path & Void Storms) ===== -->
+    <div class="cycles-row">
+      <section class="panel cycles-panel">
+        <div class="panel-space" aria-hidden="true"></div>
+        <h2><span class="title-text">WORLD CYCLES</span> <small>OPEN WORLD CONDITIONS</small></h2>
+        <div class="entries" id="cycles"></div>
+      </section>
+      <div class="top-card alerts-card" id="alertsCard">
+        <div class="tc-meta">
+          <div class="tc-label">ALERTS</div>
+          <div class="sw-viewport" id="alertsViewport">
+            <div class="sw-slide active"><div class="tc-main">Scanning alerts...</div><div class="tc-sub">Active ops</div></div>
+          </div>
+        </div>
+        <div class="tc-pill" id="alertsPill">0</div>
+      </div>
+    </div>
+
+    <section class="panel autoscroll-panel fiss-panel">
       <div class="panel-space" aria-hidden="true"></div>
-      <h2><span class="title-text">02 / VOID FISSURES (NORMAL)</span> <small>STAR CHART</small></h2>
+      <h2><span class="title-text">VOID FISSURES (NORMAL)</span> <small>STAR CHART</small></h2>
       <div class="entries" id="fissuresNormal"><div class="scroll-track" id="fissuresNormalTrack"></div></div>
     </section>
 
     <section class="panel autoscroll-panel steel-panel">
       <div class="panel-space" aria-hidden="true"></div>
-      <h2><span class="title-text">03 / VOID FISSURES (STEEL PATH)</span> <small>STEEL ESSENCE</small></h2>
+      <h2><span class="title-text">VOID FISSURES (STEEL PATH)</span> <small>STEEL ESSENCE</small></h2>
       <div class="entries" id="fissuresSteel"><div class="scroll-track" id="fissuresSteelTrack"></div></div>
     </section>
 
     <section class="panel autoscroll-panel storm-panel">
       <div class="panel-space" aria-hidden="true"></div>
-      <h2><span class="title-text">04 / VOID STORMS (RAILJACK)</span> <small>PROXIMA</small></h2>
+      <h2><span class="title-text">VOID STORMS (RAILJACK)</span> <small>PROXIMA</small></h2>
       <div class="entries" id="voidStorms"><div class="scroll-track" id="voidStormsTrack"></div></div>
     </section>
 
-    <section class="panel">
+    <section class="panel autoscroll-panel inv-panel">
       <div class="panel-space" aria-hidden="true"></div>
-      <h2><span class="title-text">05 / DAILY SORTIE</span> <small>3-STAGE</small></h2>
-      <div class="entries" id="sortie"></div>
-    </section>
-
-    <section class="panel autoscroll-panel">
-      <div class="panel-space" aria-hidden="true"></div>
-      <h2><span class="title-text">06 / INVASIONS</span> <small>CONFLICT</small></h2>
+      <h2><span class="title-text">INVASIONS</span> <small>CONFLICT</small></h2>
       <div class="entries" id="invasions"><div class="scroll-track" id="invasionsTrack"></div></div>
     </section>
 
     <section class="panel arb-panel">
       <div class="panel-space" aria-hidden="true"></div>
-      <h2><span class="title-text">07 / ARBITRATION</span> <small>HOURLY</small></h2>
+      <h2><span class="title-text">ARBITRATION</span> <small>HOURLY</small></h2>
       <div class="entries" id="arbitration"></div>
     </section>
 
     <section class="panel arch-panel">
       <div class="panel-space" aria-hidden="true"></div>
-      <h2><span class="title-text">08 / ARCHIMEDEA</span> <small>DEEP · TEMPORAL</small></h2>
+      <h2><span class="title-text">ARCHIMEDEA</span> <small>DEEP · TEMPORAL</small></h2>
       <div class="entries" id="archimedea"></div>
-    </section>
-
-    <section class="panel cycles-panel">
-      <div class="panel-space" aria-hidden="true"></div>
-      <h2><span class="title-text">09 / WORLD CYCLES</span> <small>OPEN WORLD CONDITIONS</small></h2>
-      <div class="entries" id="cycles"></div>
     </section>
   </div>
 </div>
@@ -804,7 +1071,6 @@ const SOL_NODES_URLS = [
   "https://raw.githubusercontent.com/WFCD/warframe-worldstate-data/master/data/solNodes.json"
 ];
 const INTERVAL = 60000;
-const ROTATE_BROADCAST = 6500;
 
 const $ = id => document.getElementById(id);
 const arr = v => Array.isArray(v) ? v : (v ? [v] : []);
@@ -837,13 +1103,17 @@ function reward(x){
 function row(title, detail="", extra=""){
   return `<div class="entry"><b>${esc(title)}</b>${detail?`<small>${esc(detail)}</small>`:""}${extra?`<small class="reward">${esc(extra)}</small>`:""}</div>`;
 }
-function badgeRow(badgeText, badgeKind, title, detail="", extra="", extraCls=""){
-  return `<div class="entry ${extraCls}"><div class="tag-head"><span class="tag-badge ${badgeKind}">${esc(badgeText)}</span><b>${esc(title)}</b></div>${detail?`<small>${esc(detail)}</small>`:""}${extra?`<small class="reward">${esc(extra)}</small>`:""}</div>`;
+function numberedRow(num, title, detail="", extra=""){
+  return `<div class="entry"><div class="entry-head"><span class="row-num">${num}</span><b>${esc(title)}</b></div>${detail?`<small>${esc(detail)}</small>`:""}${extra?`<small class="reward">${esc(extra)}</small>`:""}</div>`;
+}
+function badgeRow(badgeText, badgeKind, title, detail="", extra="", extraCls="", rightChip=""){
+  const rc = rightChip ? `<span class="tag-right tier-${rightChip.replace(/\s*Tier/i,"").trim()}">${esc(rightChip)}</span>` : "";
+  return `<div class="entry ${extraCls}"><div class="tag-head"><span class="tag-badge ${badgeKind}">${esc(badgeText)}</span><b>${esc(title)}</b>${rc}</div>${detail?`<small>${esc(detail)}</small>`:""}${extra?`<small class="reward">${esc(extra)}</small>`:""}</div>`;
 }
 function setlist(id, items, none="No active transmissions."){
   $(id).innerHTML = items.length ? items.join("") : `<div class="empty">${none}</div>`;
 }
-function factionReward(f){ return reward(f) || f?.reward?.asString || "Reward details unavailable"; }
+function factionReward(f){ return reward(f) || f?.reward?.asString || ""; }
 
 function buildScrollTrack(trackEl, items, emptyMsg){
   if(!items.length){
@@ -855,63 +1125,6 @@ function buildScrollTrack(trackEl, items, emptyMsg){
   trackEl.innerHTML = html + html;
   const dur = Math.max(16, items.length * 5);
   trackEl.style.animationDuration = dur + "s";
-}
-
-/* ============================================================
-   LIVE NEWS BROADCAST STRIP
-   ============================================================ */
-let bcIdx = 0;
-let bcTimer = null;
-
-function showBroadcastSlide(idx){
-  const slides = document.querySelectorAll("#broadcastBody .broadcast-slide");
-  const dots = document.querySelectorAll("#broadcastDots .bd");
-  if(!slides.length) return;
-  bcIdx = ((idx % slides.length) + slides.length) % slides.length;
-  slides.forEach((s, i) => s.classList.toggle("active", i === bcIdx));
-  dots.forEach((d, i) => d.classList.toggle("active", i === bcIdx));
-}
-
-function renderBroadcastNews(w){
-  const allNews = arr(w?.news);
-  const datedNews = allNews
-    .filter(n => n?.message && new Date(n.date).getFullYear() >= 2000)
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
-  const items = (datedNews.length ? datedNews : allNews.filter(n => n?.message)).slice(0, 6);
-
-  if(!items.length){
-    $("broadcastBody").innerHTML = `<div class="broadcast-slide active"><div class="bc-head"><span class="bc-tag">ORIGIN NEWS</span><div class="bc-title">No recent Warframe news transmissions.</div></div></div>`;
-    $("broadcastDots").innerHTML = `<div class="bd active"></div>`;
-    return;
-  }
-
-  $("broadcastBody").innerHTML = items.map((n, i) => {
-    const tag = n.update ? "UPDATE" : n.stream ? "STREAM" : n.primeAccess ? "PRIME ACCESS" : n.priority ? "PRIORITY" : "ORIGIN NEWS";
-    const msg = clean(n.translations?.en || n.message || "Warframe Update");
-    const dMs = new Date(n.date).getTime();
-    const dateStr = Number.isFinite(dMs) && new Date(dMs).getFullYear() >= 2000
-      ? new Date(dMs).toLocaleDateString("en-US", { month: "short", day: "numeric" })
-      : "Pinned";
-    return `<div class="broadcast-slide${i===0?" active":""}" data-index="${i}">
-      <div class="bc-head">
-        <span class="bc-tag">${esc(tag)}</span>
-        <div class="bc-title">${esc(msg)}</div>
-        <span class="bc-date">${esc(dateStr)}</span>
-      </div>
-    </div>`;
-  }).join("");
-
-  $("broadcastDots").innerHTML = items.map((_, i) =>
-    `<div class="bd${i===0?" active":""}" data-index="${i}"></div>`
-  ).join("");
-
-  document.querySelectorAll("#broadcastDots .bd").forEach(dot => {
-    dot.addEventListener("click", () => showBroadcastSlide(Number(dot.dataset.index) || 0));
-  });
-
-  bcIdx = 0;
-  if(bcTimer) clearInterval(bcTimer);
-  bcTimer = setInterval(() => showBroadcastSlide(bcIdx + 1), ROTATE_BROADCAST);
 }
 
 /* ============================================================
@@ -1004,42 +1217,70 @@ function formatStartCountdown(targetMs){
   return `Starts in ${rel}`;
 }
 
+const ARB_TIERS = {
+  ClanNode0:"C", ClanNode15:"D", ClanNode18:"B", ClanNode2:"B", ClanNode22:"A",
+  ClanNode24:"B", ClanNode4:"A", ClanNode6:"B", ClanNode8:"B", SettlementNode11:"C",
+  SolNode106:"S", SolNode122:"C", SolNode125:"C", SolNode130:"D", SolNode147:"A",
+  SolNode149:"A", SolNode164:"B", SolNode167:"B", SolNode17:"C", SolNode172:"S",
+  SolNode195:"C", SolNode211:"C", SolNode212:"C", SolNode22:"C", SolNode224:"C",
+  SolNode23:"S", SolNode25:"S", SolNode26:"B", SolNode305:"D", SolNode402:"B",
+  SolNode408:"B", SolNode412:"C", SolNode42:"C", SolNode43:"D", SolNode450:"S",
+  SolNode46:"B", SolNode64:"D", SolNode707:"B", SolNode719:"S", SolNode72:"C", SolNode85:"D"
+};
+
+function getArbTier(nodeKey){
+  return nodeKey ? `${ARB_TIERS[nodeKey] || "F"} Tier` : "";
+}
+
+function arbMissionStyle(type){
+  const t = String(type || "").toLowerCase();
+  if(/defense|survival|interception|excavation|disruption|defection|salvage|cascade|flood|armageddon/.test(t)) return "Endless";
+  return "Standard";
+}
+
 function renderArbitration(w){
   const arbRows = [];
   const now = Date.now();
   const arb = w?.arbitration;
-  const { current: schedCur, upcoming } = findArbitrationEntries(now, 3);
+  const { current: schedCur, upcoming } = findArbitrationEntries(now, 4);
 
   if(isValidWorldArbitration(arb)){
-    const variant = arb.sharkwing ? "Sharkwing" : (arb.archwing ? "Archwing" : "Standard");
+    const variant = arb.sharkwing ? "Sharkwing" : (arb.archwing ? "Archwing" : arbMissionStyle(arb.type));
+    const tierTxt = getArbTier(schedCur?.nodeKey);
     arbRows.push(badgeRow(
       "NOW", "now",
       `${arb.type} · ${arb.node}`,
-      `${arb.enemy || "Unknown Faction"} · ${variant} · ${left(arb.expiry) || "Active"}`,
-      "", "arb-now"
+      `${arb.enemy || "Unknown Faction"} · ${variant} · Lv 60-80 · No Revives · ${left(arb.expiry) || "Active"}`,
+      "", "arb-now", tierTxt
     ));
   } else if(schedCur){
     const meta = solNodes?.[schedCur.nodeKey];
     const missionType = meta?.type || "Arbitration";
     const location = meta?.value || schedCur.nodeKey;
     const enemyFaction = meta?.enemy || "Unknown Faction";
+    const variant = arbMissionStyle(missionType);
+    const tierTxt = getArbTier(schedCur.nodeKey);
     arbRows.push(badgeRow(
       "NOW", "now",
       `${missionType} · ${location}`,
-      `${enemyFaction} · Standard · ${left(schedCur.expiryMs) || "Active"}`,
-      "", "arb-now"
+      `${enemyFaction} · ${variant} · Lv 60-80 · No Revives · ${left(schedCur.expiryMs) || "Active"}`,
+      "", "arb-now", tierTxt
     ));
   }
 
-  upcoming.forEach(nextItem => {
+  const nextLabels = ["NEXT","2ND","3RD","4TH"];
+  upcoming.forEach((nextItem, ni) => {
     const nextMeta = solNodes?.[nextItem.nodeKey];
     const nextType = nextMeta?.type || "Arbitration";
     const nextLoc = nextMeta?.value || nextItem.nodeKey;
     const nextEnemy = nextMeta?.enemy || "Unknown Faction";
+    const nextStyle = arbMissionStyle(nextType);
+    const nextTier = getArbTier(nextItem.nodeKey);
     arbRows.push(badgeRow(
-      "NEXT", "next",
+      nextLabels[ni] || "NEXT", "next",
       `${nextType} · ${nextLoc}`,
-      `${nextEnemy} · ${formatStartCountdown(nextItem.tsMs)}`
+      `${nextEnemy} · ${nextStyle} · Lv 60-80 · No Revives · ${formatStartCountdown(nextItem.tsMs)}`,
+      "", "", nextTier
     ));
   });
 
@@ -1181,10 +1422,10 @@ function renderCycles(w){
   }
   const now = Date.now();
   const cyc = [];
-  for(const [k, n] of [["cetusCycle","CETUS"],["vallisCycle","VALLIS"],["cambionCycle","CAMBION"],["earthCycle","EARTH"],["duviriCycle","DUVIRI"],["zarimanCycle","ZARIMAN"]]){
+  for(const [k, n] of [["cetusCycle","CETUS"],["vallisCycle","VALLIS"],["cambionCycle","CAMBION"],["duviriCycle","DUVIRI"],["zarimanCycle","ZARIMAN"]]){
     const resolved = resolveCycleState(k, w[k], now);
     if(resolved){
-      cyc.push(row(n, resolved.state, left(resolved.expiryMs)));
+      const cycT = left(resolved.expiryMs); const cycTxt = cycT === "Ending" ? "<1m" : cycT.replace(" remaining",""); cyc.push(`<div class="entry cyc-entry"><div class="cyc-l"><b>${esc(n)}</b><small>${esc(resolved.state)}</small></div><div class="cyc-r">${esc(cycTxt)}</div></div>`);
     }
   }
   setlist("cycles", cyc, "World cycle data unavailable.");
@@ -1226,7 +1467,82 @@ function getResurgencePrimes(vt){
   return activeSched?.item ? formatVaultPair(activeSched.item) : "Active Rotation";
 }
 
+/* ---- Auto-swiping cards (Daily Sortie stages, World Events) ---- */
+function createSwipeCard(cardId, viewportId, pillId, ms, pillSingle){
+  const st = { idx:0, count:0, timer:null };
+  const vp = () => $(viewportId);
+  const slides = () => vp().querySelectorAll(".sw-slide");
+  const pill = $(pillId);
+  const setPill = () => { pill.textContent = st.count > 1 ? `${st.idx+1}/${st.count}` : pillSingle(st.count); };
+  function show(n){
+    const el = slides();
+    if(!el.length) return;
+    const prev = st.idx;
+    st.idx = (n + el.length) % el.length;
+    el.forEach((e,i) => {
+      e.classList.toggle("active", i === st.idx);
+      e.classList.toggle("prev", i === prev && i !== st.idx);
+    });
+    setPill();
+  }
+  function restart(){
+    clearInterval(st.timer); st.timer = null;
+    if(st.count > 1) st.timer = setInterval(() => show(st.idx + 1), ms);
+  }
+  function render(items, empty){
+    const box = vp();
+    if(!items.length){
+      st.count = 0; st.idx = 0;
+      box.innerHTML = `<div class="sw-slide active"><div class="tc-main">${esc(empty.main)}</div><div class="tc-sub">${esc(empty.sub)}</div></div>`;
+      pill.textContent = empty.pill || "--";
+      restart();
+      return;
+    }
+    const existing = slides();
+    if(existing.length === items.length && st.count === items.length){
+      // same number of slides: refresh text in place so the rotation isn't interrupted
+      existing.forEach((el,i) => {
+        el.children[0].textContent = items[i].main;
+        el.children[1].textContent = items[i].sub;
+      });
+      setPill();
+      return;
+    }
+    st.count = items.length;
+    box.innerHTML = items.map(it =>
+      `<div class="sw-slide"><div class="tc-main">${esc(it.main)}</div><div class="tc-sub">${esc(it.sub)}</div></div>`).join("");
+    st.idx = Math.min(st.idx, items.length - 1);
+    show(st.idx);
+    restart();
+  }
+  const card = $(cardId);
+  let x0 = null;
+  card.addEventListener("pointerdown", e => { x0 = e.clientX; });
+  card.addEventListener("pointerup", e => {
+    if(x0 === null) return;
+    const dx = e.clientX - x0; x0 = null;
+    if(Math.abs(dx) > 30 && st.count > 1){ show(st.idx + (dx < 0 ? 1 : -1)); restart(); }
+  });
+  card.addEventListener("pointercancel", () => { x0 = null; });
+  card.addEventListener("mouseenter", () => { clearInterval(st.timer); st.timer = null; });
+  card.addEventListener("mouseleave", restart);
+  return { render };
+}
+const sortieCarousel = createSwipeCard("sortieCard", "sortieViewport", "sortiePill", 4000, n => `${n}/${n}`);
+const eventsCarousel = createSwipeCard("eventsCard", "eventsViewport", "eventsPill", 5000, n => String(n));
+const alertsCarousel = createSwipeCard("alertsCard", "alertsViewport", "alertsPill", 5000, n => String(n));
+
+function renderSortie(w){
+  const s = w.sortie;
+  const items = arr(s?.variants).map((x,i) => ({
+    main: `${i+1}. ${clean(x.missionType || x.type || "Mission")}`,
+    sub: `${clean(x.node)}${x.modifier ? " · " + clean(x.modifier) : ""}`
+  }));
+  sortieCarousel.render(items, { main: s ? "Sortie not listed" : "Sortie unavailable", sub: "Awaiting daily reset", pill: "--" });
+}
+
 function renderTopCards(w){
+  renderSortie(w);
   // 1. Darvo's Deal
   const d = arr(w.dailyDeals)[0];
   if(d){
@@ -1240,7 +1556,9 @@ function renderTopCards(w){
     $("darvoItem").textContent = clean(d.item || d.originalItem || "Daily Deal");
     $("darvoDetail").textContent = `${pricePart}${origPart}${stockPart}${timePart}`.replace(/^ · /, "");
     $("darvoPill").textContent = d.discount != null ? `-${d.discount}%` : "DEAL";
+    setDarvoImage(clean(d.item || d.originalItem || ""));
   } else {
+    setDarvoImage("");
     $("darvoItem").textContent = "No active Darvo deal";
     $("darvoDetail").textContent = "Check Relay Market later";
     $("darvoPill").textContent = "--";
@@ -1279,21 +1597,29 @@ function renderTopCards(w){
 
   // 4. World Events
   const events = arr(w.events).filter(x => !x.expired);
-  $("eventsPill").textContent = events.length;
-  if(events.length){
-    const ev = events[0];
-    const extraCount = events.length > 1 ? ` (+${events.length - 1})` : "";
+  eventsCarousel.render(events.map(ev => {
     const loc = ev.victimNode || ev.node || "";
     const hp = ev.health != null ? `${Math.round(Number(ev.health))}%` : "";
     const tLeft = left(ev.expiry).replace(" remaining", "");
-    $("eventsMain").textContent = clean(ev.description || ev.name || "Active Event") + extraCount;
-    $("eventsDetail").textContent = [loc, hp, tLeft].filter(Boolean).join(" · ") || clean(ev.tooltip || "Origin System operation");
-  } else {
-    $("eventsMain").textContent = "No active events";
-    $("eventsDetail").textContent = "Origin System quiet";
-  }
+    return {
+      main: clean(ev.description || ev.name || "Active Event"),
+      sub: [loc, hp, tLeft].filter(Boolean).join(" · ") || clean(ev.tooltip || "Origin System operation")
+    };
+  }), { main: "No active events", sub: "Origin System quiet", pill: "0" });
 
-  // 5. World Build
+  // 5. Alerts (auto-swiping)
+  const alertNow = Date.now();
+  const alertList = arr(w.alerts).filter(x => !x.expired && (!x.expiry || new Date(x.expiry).getTime() > alertNow));
+  alertsCarousel.render(alertList.map(x => {
+    const m = x.mission || {};
+    const lvl = (m.minEnemyLevel != null && m.maxEnemyLevel != null) ? `Lv ${m.minEnemyLevel}-${m.maxEnemyLevel}` : "";
+    return {
+      main: `${clean(m.type || m.description || "Alert")} · ${clean(node(x))}`,
+      sub: [reward(m) || reward(x) || "Mission Reward", clean(m.faction), lvl, left(x.expiry).replace(" remaining", "")].filter(Boolean).join(" · ")
+    };
+  }), { main: "No active alerts", sub: "Origin System quiet", pill: "0" });
+
+  // 6. World Build (shown in the header)
   $("kBuild").textContent = clean(w.buildLabel || "LIVE").slice(0, 14);
 }
 
@@ -1490,7 +1816,7 @@ function updateBaroShip(w){
     stage.classList.add("is-landed");
     rocket.classList.add("is-landed");
     rocket.style.opacity = 1;
-    rocket.style.transform = `translate3d(213px, -23px, 0) rotate(0deg) scale(0.68)`;
+    rocket.style.transform = `translate3d(213px, -31px, 0) rotate(0deg) scale(0.68)`;
     if(chip){
       chip.textContent = "LANDED";
       chip.className = "baro-status-chip landed";
@@ -1504,7 +1830,7 @@ function updateBaroShip(w){
   if(phase === "approaching"){
     const startMs = actMs - BARO_TRANSIT_MS;
     const progress = Math.max(0, Math.min(1, (now - startMs) / BARO_TRANSIT_MS));
-    const x = 4 + progress * 162;
+    const x = 4 + progress * 146;
     const hoverY = Math.sin(now / 520) * (1.8 + progress * 1.6);
     const scale = 0.96 - 0.14 * progress;
     rocket.style.opacity = 1;
@@ -1541,18 +1867,10 @@ function render(w){
   baroWorld = w;
 
   renderTopCards(w);
-  renderBroadcastNews(w);
+  renderBounties(w);
+  renderDeals(w);
 
-  // 01 / ALERTS (fixed: active filtering + level/faction/node clarity)
   const now = Date.now();
-  const alerts = arr(w.alerts).filter(x => !x.expired && (!x.expiry || new Date(x.expiry).getTime() > now));
-  setlist("alerts", alerts.map(x => {
-    const m = x.mission || {};
-    const title = `${m.description || m.type || "Alert"} · ${node(x)}`;
-    const lvl = (m.minEnemyLevel != null && m.maxEnemyLevel != null) ? `Lv ${m.minEnemyLevel}-${m.maxEnemyLevel}` : "";
-    const detail = [m.type || "Mission", m.faction, lvl, left(x.expiry)].filter(Boolean).join(" · ");
-    return row(title, detail, reward(m) || reward(x) || "Mission Reward");
-  }), "No active alerts.");
 
   // 02 / VOID FISSURES (NORMAL) · 03 / VOID FISSURES (STEEL PATH) · 04 / VOID STORMS (RAILJACK)
   const fiss = arr(w.fissures).filter(x => x.active !== false && (!x.expiry || new Date(x.expiry).getTime() > now));
@@ -1562,50 +1880,43 @@ function render(w){
   const steelFiss  = fiss.filter(x => x.isHard && !x.isStorm).sort(sortByTier);
   const stormFiss  = fiss.filter(x => x.isStorm).sort(sortByTier);
 
-  const normalRows = normalFiss.map(x =>
-    row(`${x.tier || "Void"} · ${x.missionType || x.mission || "Fissure"}`,
-        `${node(x)} · ${x.enemy || "Faction"} · ${left(x.expiry)}`,
-        "Normal Relic Fissure")
+  const normalRows = normalFiss.map((x, i) =>
+    numberedRow(i + 1, `${x.tier || "Void"} · ${x.missionType || x.mission || "Fissure"}`,
+        `${node(x)} · ${x.enemy || "Faction"} · ${left(x.expiry).replace(" remaining","")}`,
+        "")
   );
   buildScrollTrack($("fissuresNormalTrack"), normalRows, "No active normal fissures.");
 
-  const steelRows = steelFiss.map(x =>
-    row(`${x.tier || "Void"} · ${x.missionType || x.mission || "Fissure"}`,
-        `${node(x)} · ${x.enemy || "Faction"} · ${left(x.expiry)}`,
-        "Steel Path Relic Fissure")
+  const steelRows = steelFiss.map((x, i) =>
+    numberedRow(i + 1, `${x.tier || "Void"} · ${x.missionType || x.mission || "Fissure"}`,
+        `${node(x)} · ${x.enemy || "Faction"} · ${left(x.expiry).replace(" remaining","")}`,
+        "")
   );
   buildScrollTrack($("fissuresSteelTrack"), steelRows, "No active Steel Path fissures.");
 
-  const stormRows = stormFiss.map(x =>
-    row(`${x.tier || "Void"} · ${x.missionType || x.mission || "Skirmish"}`,
+  const stormRows = stormFiss.map((x, i) =>
+    numberedRow(i + 1, `${x.tier || "Void"} · ${x.missionType || x.mission || "Skirmish"}`,
         `${node(x)} · ${x.enemy || "Faction"} · ${left(x.expiry)}`,
-        x.isHard ? "STEEL PATH · VOID STORM" : "Railjack Void Storm")
+        x.isHard ? "STEEL PATH · VOID STORM" : "")
   );
   buildScrollTrack($("voidStormsTrack"), stormRows, "No active Void Storms.");
 
-  // 05 / DAILY SORTIE
-  const s = w.sortie;
-  setlist("sortie", arr(s?.variants).map((x,i) =>
-    row(`${i+1}. ${x.missionType || x.type || "Mission"}`,
-        `${x.node || ""}${x.modifier ? " · "+x.modifier : ""}`)
-  ), s ? "Sortie missions not listed." : "Sortie data unavailable.");
-
-  // 06 / INVASIONS
+  // 05 / INVASIONS
   const inv = arr(w.invasions).filter(x => !x.completed);
-  const invRows = inv.map(x =>
-    row(node(x),
+  const invRows = inv.map((x, i) =>
+    numberedRow(i + 1, node(x),
         `${x.desc || x.attacker?.faction || "Attacker"} vs ${x.defender?.faction || "Defender"} · ${Math.round(Number(x.completion)||0)}%`,
-        `${factionReward(x.attacker)} / ${factionReward(x.defender)}`)
+        [factionReward(x.attacker), factionReward(x.defender)].filter(Boolean).join(" / "))
   );
   buildScrollTrack($("invasionsTrack"), invRows, "No active invasions.");
 
-  // 07 / ARBITRATION
+  // 06 / ARBITRATION
   renderArbitration(w);
 
-  // 08 / ARCHIMEDEA (Deep & Temporal)
+  // 07 / ARCHIMEDEA (Deep & Temporal)
   renderArchimedea(w);
 
-  // 09 / WORLD CYCLES (self-advancing live cycle state)
+  // WORLD CYCLES (self-advancing live cycle state)
   renderCycles(w);
 }
 
@@ -1642,6 +1953,581 @@ async function getJSON(url){
   const r = await fetch(url, {cache:"no-store"});
   if(!r.ok) throw Error("HTTP "+r.status+" "+url);
   return r.json();
+}
+
+/* ============================================================
+   BOUNTIES: HOLDFASTS (ZARIMAN) · CAVIA · THE HEX
+   ============================================================ */
+const BOUNTY_GROUPS = [
+  { re:/holdfast|zariman/i,                  name:"HOLDFASTS", sub:"Zariman",   cls:"hf" },
+  { re:/cavia|caiva|entrati.?lab|sanctum/i,     name:"CAVIA",     sub:"Sanctum",   cls:"cv" },
+  { re:/\bhex\b|h[oö]llvania/i,                name:"THE HEX",   sub:"Höllvania", cls:"hx" }
+];
+/* ---- Fallback data: official worldState (browse.wf oracle) + Public Export for reward names ---- */
+const WS_BOUNTY_URLS = [
+  "https://oracle.browse.wf/worldState.json",
+  "https://content.warframe.com/dynamic/worldState.php",
+  "https://api.warframe.com/cdn/worldState.php"
+];
+const WS_PROXY_TARGET = "https://api.warframe.com/cdn/worldState.php";
+const BOUNTY_TAG_RES = [
+  { re:/zariman/i,          cls:"hf" },
+  { re:/entrati.?lab|cavia/i, cls:"cv" },
+  { re:/hex/i,              cls:"hx" }
+];
+const PE_BASE = "https://browse.wf/warframe-public-export-plus/";
+const BOUNTY_TAGS = { ZarimanSyndicate:"hf", EntratiLabSyndicate:"cv", HexSyndicate:"hx" };
+
+const wsMs = d => { const raw = d?.$date ? (d.$date.$numberLong ?? d.$date) : d; const n = Number(raw); return Number.isFinite(n) ? n : Date.parse(raw); };
+const prettyPath = p => String(p || "").split("/").pop()
+  .replace(/([a-z0-9])([A-Z])/g, "$1 $2").replace(/([A-Z]+)([A-Z][a-z])/g, "$1 $2").replace(/_/g, " ").trim();
+
+async function fetchJSONTimeout(url, ms = 15000){
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), ms);
+  try{
+    const r = await fetch(url, { cache:"no-store", signal:ctl.signal });
+    if(!r.ok) throw new Error("HTTP " + r.status);
+    return await r.json();
+  } finally { clearTimeout(t); }
+}
+const CORS_PROXIES = [
+  u => "https://api.allorigins.win/raw?url=" + encodeURIComponent(u),
+  u => "https://corsproxy.io/?" + encodeURIComponent(u),
+  u => "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(u)
+];
+// try each URL directly, then the proxyTarget through public CORS proxies
+async function fetchJSONChain(urls, proxyTarget){
+  for(const u of urls){ try{ return await fetchJSONTimeout(u); }catch(e){} }
+  if(proxyTarget){
+    for(const px of CORS_PROXIES){ try{ return await fetchJSONTimeout(px(proxyTarget), 25000); }catch(e){} }
+  }
+  throw new Error("worldstate feeds unreachable");
+}
+
+const PE_SOURCES = [
+  "https://browse.wf/warframe-public-export-plus/",
+  "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/senpai/"
+];
+let peLoad = null;
+function loadPublicExport(){
+  if(peLoad) return peLoad;
+  peLoad = (async () => {
+    const files = ["ExportRewards","dict.en","ExportRegions","ExportChallenges","ExportResources","ExportUpgrades","ExportRelicArcane","ExportWarframes",
+                   "ExportWeapons","ExportCustoms","ExportRecipes","ExportGear","ExportFlavour","ExportSentinels"];
+    const get = async f => {
+      for(const base of PE_SOURCES){ try{ return await fetchJSONTimeout(`${base}${f}.json`, 30000); }catch(e){} }
+      return null;
+    };
+    const got = await Promise.all(files.map(get));
+    const [rewards, dict, regions, challenges, ...cats] = got;
+    const names = new Map();
+    cats.forEach(c => {
+      if(!c || typeof c !== "object") return;
+      for(const [k, v] of Object.entries(c)){ if(v && v.name) names.set(k, v.name); }
+    });
+    if(!rewards) peLoad = null;           // try again next time
+    return { rewards: rewards || {}, dict: dict || {}, regions: regions || {}, challenges: challenges || {}, names };
+  })();
+  return peLoad;
+}
+function flattenRewards(v){
+  const out = [];
+  (function walk(x, depth){
+    if(depth > 5 || !x) return;
+    if(Array.isArray(x)) x.forEach(i => walk(i, depth + 1));
+    else if(typeof x === "object"){ if(x.type) out.push(x); else Object.values(x).forEach(i => walk(i, depth + 1)); }
+  })(v, 0);
+  return out;
+}
+function resolveRewardName(pe, type){
+  const alt = String(type).replace("/Lotus/StoreItems/", "/Lotus/");
+  const key = pe.names.get(type) || pe.names.get(alt);
+  const txt = key && pe.dict[key];
+  return clean(txt || prettyPath(type));
+}
+function officialJob(j, pe){
+  const jobType = String(j.jobType || "");
+  const seen = new Map();
+  flattenRewards(pe.rewards[j.rewards]).forEach(r => {
+    const name = resolveRewardName(pe, r.type);
+    if(!name) return;
+    const old = seen.get(name);
+    if(!old || (r.probability || 0) > (old.p || 0)) seen.set(name, { name, rarity:String(r.rarity || "").toLowerCase(), count:Number(r.itemCount) || 1, p:r.probability });
+  });
+  const order = { common:0, uncommon:1, rare:2, legendary:3 };
+  const rewardPool = [...seen.values()].sort((a, b) => (order[a.rarity] ?? 9) - (order[b.rarity] ?? 9));
+  return {
+    type: prettyPath(jobType.replace(/Job$/, "")) || "Bounty",
+    enemyLevels: [j.minEnemyLevel, j.maxEnemyLevel],
+    standingStack: arr(j.xpAmounts),
+    minMR: j.masteryReq,
+    isVault: /vault/i.test(`${jobType} ${j.rewards}`),
+    rewardPool
+  };
+}
+
+let offBounty = { t:0, data:null, busy:null, err:"" };
+async function loadOfficialBounties(){
+  if(offBounty.data && Date.now() - offBounty.t < 5 * 60 * 1000) return offBounty.data;
+  if(offBounty.busy) return offBounty.busy;
+  offBounty.busy = (async () => {
+    const data = {};
+    const notes = [];
+    try{
+      // 1) the parsed API's own syndicate endpoint
+      try{
+        const list = await fetchJSONTimeout("https://api.warframestat.us/pc/syndicateMissions?language=en");
+        arr(list).forEach(m => {
+          const g = BOUNTY_GROUPS.find(x => x.re.test(clean(m.syndicate || m.syndicateKey || m.name || m.tag)));
+          if(g && arr(m.jobs).length) data[g.cls] = { expiry:m.expiry, jobs:arr(m.jobs) };
+        });
+      }catch(e){ notes.push("API endpoint blocked"); }
+
+      // 2) oracle.browse.wf/bounty-cycle (live Zariman / Cavia / Hex rotations with CORS *)
+      if(BOUNTY_GROUPS.some(g => !data[g.cls])){
+        try{
+          const [bc, pe] = await Promise.all([
+            fetchJSONTimeout("https://oracle.browse.wf/bounty-cycle", 15000),
+            loadPublicExport()
+          ]);
+          const expIso = Number.isFinite(Number(bc?.expiry)) ? new Date(Number(bc.expiry)).toISOString() : "";
+          const mapBounty = (b, cls) => {
+            const reg = pe.regions[b.node] || {};
+            const sn = solNodes?.[b.node] || {};
+            const mRaw = reg.missionName && pe.dict[reg.missionName] ? clean(pe.dict[reg.missionName]) : clean(sn.type || "");
+            const mTitle = mRaw ? mRaw.toLowerCase().replace(/\b\w/g, ch => ch.toUpperCase()) : "Bounty";
+            const nName = reg.name && pe.dict[reg.name] ? clean(pe.dict[reg.name]).replace(/\s*\([^)]*\)$/, "") : clean(sn.value || b.node).replace(/\s*\([^)]*\)$/, "");
+            const title = (nName && nName.toLowerCase().includes(mTitle.toLowerCase())) ? nName : [mTitle, nName].filter(Boolean).join(" · ");
+
+            const ch = pe.challenges[b.challenge] || {};
+            const ally = b.ally ? prettyPath(b.ally).replace(/\s*Ally\s*Agent$/i, "").trim() : "";
+            let chDesc = ch.description && pe.dict[ch.description] ? String(pe.dict[ch.description]) : "";
+            chDesc = chDesc.replace(/\|OPEN_COLOR\|[\s\S]*?\|CLOSE_COLOR\|/g, "")
+              .replace(/\|COUNT\|/g, ch.requiredCount != null ? String(ch.requiredCount) : "")
+              .replace(/\|ALLY\|/g, ally || "Ally");
+            chDesc = clean(chDesc);
+            const chName = ch.name && pe.dict[ch.name] ? clean(pe.dict[ch.name]) : "";
+            const subTag = [ally, chDesc || chName || prettyPath(b.challenge)].filter(Boolean).join(" · ");
+
+            const manifest = arr(reg.rewardManifests)[0];
+            const seen = new Map();
+            if(manifest && pe.rewards[manifest]){
+              flattenRewards(pe.rewards[manifest]).forEach(r => {
+                const name = resolveRewardName(pe, r.type);
+                if(!name) return;
+                const old = seen.get(name);
+                if(!old || (r.probability || 0) > (old.p || 0)) seen.set(name, { name, rarity:String(r.rarity || "").toLowerCase(), count:Number(r.itemCount) || 1, p:r.probability });
+              });
+            }
+            const order = { common:0, uncommon:1, rare:2, legendary:3 };
+            const rewardPool = [...seen.values()].sort((a, b) => (order[a.rarity] ?? 9) - (order[b.rarity] ?? 9));
+            return {
+              type: title || "Bounty",
+              locationTag: subTag,
+              enemyLevels: (reg.minEnemyLevel != null && reg.maxEnemyLevel != null) ? [reg.minEnemyLevel, reg.maxEnemyLevel] : [],
+              standingStack: [],
+              minMR: reg.masteryReq || 0,
+              isVault: /vault/i.test(String(b.challenge || "")),
+              rewardPool
+            };
+          };
+          for(const [tag, cls] of Object.entries(BOUNTY_TAGS)){
+            if(data[cls]) continue;
+            const list = arr(bc?.bounties?.[tag]);
+            if(list.length) data[cls] = { expiry: expIso, jobs: list.map(b => mapBounty(b, cls)) };
+          }
+        }catch(e){ notes.push("bounty-cycle unreachable"); }
+      }
+
+      // 3) fallback: official worldState (direct, then CORS proxies) for any still missing
+      if(BOUNTY_GROUPS.some(g => !data[g.cls])){
+        try{
+          const ws = await fetchJSONChain(WS_BOUNTY_URLS, WS_PROXY_TARGET);
+          const missions = arr(ws?.SyndicateMissions);
+          const pe = await loadPublicExport();
+          missions.forEach(m => {
+            const hit = BOUNTY_TAG_RES.find(t => t.re.test(String(m.Tag || "")));
+            if(!hit || data[hit.cls]) return;
+            const jobs = arr(m.Jobs).map(j => officialJob(j, pe));
+            if(!jobs.length) return;
+            const exp = wsMs(m.Expiry);
+            data[hit.cls] = { expiry: Number.isFinite(exp) ? new Date(exp).toISOString() : "", jobs };
+          });
+          if(!missions.length) notes.push("worldState had no syndicate missions");
+        }catch(e){ notes.push("worldState feeds unreachable"); }
+      }
+    }catch(e){ notes.push(String(e?.message || e)); }
+
+    if(Object.keys(data).length){
+      offBounty.data = data; offBounty.t = Date.now(); offBounty.err = "";
+    } else {
+      offBounty.err = notes.join(" · ") || "no bounties returned";
+      offBounty.t = Date.now() - 4 * 60 * 1000;     // retry in about a minute
+    }
+    offBounty.busy = null;
+    return offBounty.data;
+  })();
+  return offBounty.busy;
+}
+// keep trying on its own until every faction has data (no manual retry needed)
+let bountyRetryTimer = null;
+function scheduleBountyRetry(){
+  clearTimeout(bountyRetryTimer);
+  bountyRetryTimer = null;
+  if(BOUNTY_GROUPS.every(g => bountyApi[g.cls] || offBounty.data?.[g.cls])) return;
+  bountyRetryTimer = setTimeout(async () => {
+    bountyRetryTimer = null;
+    offBounty.t = 0; offBounty.data = null; peLoad = null;
+    await loadOfficialBounties();
+    bountyTried = true;
+    paintBounties();
+    scheduleBountyRetry();
+  }, 20000);
+}
+
+function bountyJobHTML(j, i){
+  const lv = Array.isArray(j.enemyLevels) && j.enemyLevels.length >= 2 && j.enemyLevels[0] != null ? `Lv ${j.enemyLevels[0]}-${j.enemyLevels[j.enemyLevels.length-1]}` : "";
+  const obj = clean(j.locationTag);
+  const titleTxt = [j.type || j.name || "Bounty", lv].filter(Boolean).join(" · ");
+  return `<div class="bty-job">
+    <div class="bty-top"><span class="bty-num">${i+1}</span><div class="bty-type">${esc(titleTxt)}</div></div>
+    ${obj ? `<div class="bty-meta">${esc(obj)}</div>` : ""}
+  </div>`;
+}
+let bountyApi = {};
+let bountyTried = false;
+function paintBounties(){
+  const el = $("bounties");
+  if(!el) return;
+  el.innerHTML = BOUNTY_GROUPS.map(g => {
+    const m = bountyApi[g.cls] || offBounty.data?.[g.cls];
+    const jobs = arr(m?.jobs);
+    const rem = m ? left(m.expiry).replace(" remaining", "") : "";
+    const empty = bountyTried
+      ? "Retrying..."
+      : "Loading bounty data...";
+    return `<div class="bty-col ${g.cls}">
+      <div class="bty-head"><div class="bty-name">${g.name}<small>${g.sub}</small></div><div class="bty-time">${esc(rem || "--")}</div></div>
+      <div class="bty-viewport">${jobs.length
+        ? `<div class="bty-track">${jobs.map(bountyJobHTML).join("")}</div>`
+        : `<div class="bty-empty">${empty}</div>`}</div>
+    </div>`;
+  }).join("");
+  requestAnimationFrame(fitBountyScroll);
+}
+function renderBounties(w){
+  const missions = arr(w?.syndicateMissions);
+  bountyApi = {};
+  BOUNTY_GROUPS.forEach(g => {
+    const m = missions.find(x => g.re.test(clean(x.syndicate || x.syndicateKey || x.name || x.tag)));
+    if(m && arr(m.jobs).length) bountyApi[g.cls] = { expiry:m.expiry, jobs:arr(m.jobs) };
+  });
+  paintBounties();
+  if(BOUNTY_GROUPS.some(g => !bountyApi[g.cls])){
+    loadOfficialBounties().then(() => { bountyTried = true; paintBounties(); scheduleBountyRetry(); });
+  } else {
+    bountyTried = true;
+    scheduleBountyRetry();
+  }
+}
+function fitBountyScroll(){
+  document.querySelectorAll("#bounties .bty-viewport").forEach(vp => {
+    const track = vp.querySelector(".bty-track");
+    if(!track) return;
+    if(track.dataset.cloned){
+      track.innerHTML = track.dataset.orig;
+      track.classList.remove("scrolling");
+      delete track.dataset.cloned;
+    }
+    const orig = track.innerHTML;
+    if(track.scrollHeight > vp.clientHeight + 4){
+      track.dataset.orig = orig;
+      track.dataset.cloned = "1";
+      track.innerHTML = orig + orig;
+      track.style.setProperty("--dur", Math.max(24, track.querySelectorAll(".bty-job").length * 2) + "s");
+      track.classList.add("scrolling");
+    }
+  });
+}
+window.addEventListener("resize", () => fitBountyScroll());
+
+/* ============================================================
+   DARVO ITEM PICTURE
+   ============================================================ */
+const itemImgCache = new Map();
+async function getItemImage(name){
+  const key = name.toLowerCase();
+  if(itemImgCache.has(key)) return itemImgCache.get(key);
+  let url = "";
+  try{
+    const res = await getJSON(`https://api.warframestat.us/items/search/${encodeURIComponent(name)}?only=name,imageName`);
+    const list = arr(res).filter(i => i && i.imageName);
+    const hit = list.find(i => clean(i.name).toLowerCase() === key) || list[0];
+    if(hit) url = `https://cdn.warframestat.us/img/${hit.imageName}`;
+  }catch(e){}
+  itemImgCache.set(key, url);
+  return url;
+}
+let darvoImgFor = "";
+async function setDarvoImage(name){
+  const thumb = $("darvoThumb"), img = $("darvoImg");
+  if(!thumb || !img) return;
+  if(!name){ darvoImgFor = ""; thumb.classList.remove("has"); return; }
+  if(name === darvoImgFor) return;
+  darvoImgFor = name;
+  thumb.classList.remove("has");
+  const url = await getItemImage(name);
+  if(darvoImgFor !== name || !url) return;
+  img.onload = () => thumb.classList.add("has");
+  img.onerror = () => thumb.classList.remove("has");
+  img.src = url;
+}
+
+/* ============================================================
+   TENNO OFFERS (Warframe giveaways / loot / DLC from GamerPower,
+   promo news from the worldstate feed, Darvo's daily deal)
+   ============================================================ */
+const GP_URL = "https://www.gamerpower.com/api/giveaways";
+let gpCache = { t:0, items:[] };
+async function loadGiveaways(){
+  if(Date.now() - gpCache.t < 10 * 60 * 1000) return gpCache.items;
+  let data = null;
+  try{ data = await getJSON(GP_URL); }
+  catch(e){ try{ data = await getJSON(PROXY + encodeURIComponent(GP_URL)); }catch(e2){ data = null; } }
+  if(Array.isArray(data)){
+    const items = data.filter(g => /warframe/i.test(`${g.title} ${g.description} ${g.instructions}`) && !/expired/i.test(g.status || ""));
+    gpCache = { t:Date.now(), items };
+  } else {
+    gpCache.t = Date.now() - 9 * 60 * 1000;   // retry in about a minute
+  }
+  return gpCache.items;
+}
+function dealEndsIn(end){
+  if(!end || /n\/a/i.test(end)) return "";
+  const ms = Date.parse(String(end).replace(" ", "T") + (/[zZ]|[+-]\d\d:?\d\d$/.test(end) ? "" : "Z"));
+  if(!Number.isFinite(ms) || ms <= Date.now()) return "";
+  const m = Math.floor((ms - Date.now()) / 60000), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60);
+  return d ? `ENDS ${d}D ${h}H` : (h ? `ENDS ${h}H ${m % 60}M` : `ENDS ${m}M`);
+}
+function dealTagForText(t, n){
+  if(n?.primeAccess || /prime access/i.test(t)) return ["PRIME ACCESS","prime"];
+  if(n?.stream) return ["STREAM · DROPS","drops"];
+  if(/giveaway|free|gift/i.test(t)) return ["GIVEAWAY","giveaway"];
+  if(/drops?|stream|twitch/i.test(t)) return ["DROPS","drops"];
+  if(/skin|cosmetic|tennogen|syandana|armor|collection/i.test(t)) return ["SKINS","skin"];
+  if(/dlc|expansion|pack\b|bundle/i.test(t)) return ["DLC · PACK","dlc"];
+  return ["DEAL","deal"];
+}
+const DEAL_NEWS_RE = /sale|discount|% off|giveaway|bundle|pack\b|drops?\b|free\b|bonus|gift|platinum|skin|cosmetic|dlc|prime access|stream|twitch|tennogen|accessories/i;
+const safeUrl = u => /^https?:\/\//i.test(u || "") ? u : "";
+
+const timeAgo = ms => {
+  const m = Math.max(0, Math.round((Date.now() - ms) / 60000));
+  if(m < 60) return `${m}m ago`;
+  const h = Math.round(m / 60);
+  if(h < 48) return `${h}h ago`;
+  return `${Math.round(h / 24)}d ago`;
+};
+
+/* ---- full story text for news posts (best effort, via CORS proxies) ---- */
+const articleCache = new Map();           // url -> text ("" when nothing usable was found)
+async function fetchTextTimeout(url, ms){
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), ms);
+  try{
+    const r = await fetch(url, { signal:ctl.signal });
+    if(!r.ok) throw new Error("HTTP " + r.status);
+    return await r.text();
+  } finally { clearTimeout(t); }
+}
+function extractArticleText(html){
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  const body = doc.querySelector('[data-role="commentContent"]') || doc.querySelector(".cPost_contentWrap") || doc.querySelector("article");
+  let txt = body ? (body.innerText || body.textContent || "") : "";
+  if(clean(txt).length < 80){
+    txt = doc.querySelector('meta[property="og:description"]')?.content || doc.querySelector('meta[name="description"]')?.content || "";
+  }
+  // keep paragraph breaks, collapse the rest
+  txt = String(txt).replace(/\r/g, "").replace(/[ \t\u00a0]+/g, " ").replace(/\n\s*\n\s*(\n\s*)+/g, "\n\n").trim();
+  return txt.length > 1600 ? txt.slice(0, 1600).replace(/\s+\S*$/, "") + "…" : txt;
+}
+async function fetchArticleText(url, headline){
+  if(articleCache.has(url)) return articleCache.get(url);
+  let text = "";
+  for(const px of CORS_PROXIES){
+    try{
+      text = extractArticleText(await fetchTextTimeout(px(url), 12000));
+      if(text) break;
+    }catch(e){}
+  }
+  const norm = v => clean(v).toLowerCase();
+  if(text && norm(text).length < norm(headline).length + 40 && norm(headline).includes(norm(text).slice(0, 30))) text = "";
+  articleCache.set(url, text);
+  return text;
+}
+
+function buildDealList(w, giveaways){
+  const out = [];
+  const seen = new Set();
+  const add = d => { const k = d.title.toLowerCase().slice(0, 60); if(!seen.has(k)){ seen.add(k); out.push(d); } };
+
+  giveaways.forEach(g => {
+    const worth = clean(g.worth);
+    const type = clean(g.type);
+    const text = `${g.title} ${type}`;
+    const tag = /dlc|loot/i.test(type) ? (/skin|cosmetic|armor|syandana/i.test(text) ? ["SKINS","skin"] : ["DLC · LOOT","dlc"]) : ["GIVEAWAY","giveaway"];
+    const how = String(g.instructions || "").replace(/\r/g, "").trim();
+    add({
+      tag:tag[0], cls:tag[1], title:clean(g.title),
+      ends:dealEndsIn(g.end_date),
+      price: worth && !/n\/a/i.test(worth) ? worth : "",
+      free:true,
+      img:safeUrl(g.image) || safeUrl(g.thumbnail),
+      link:safeUrl(g.open_giveaway_url) || safeUrl(g.gamerpower_url),
+      cta:"CLAIM ›",
+      detail:[clean(g.description), how ? "How to claim:\n" + how : ""].filter(Boolean).join("\n\n")
+    });
+  });
+
+  // Broadcast news from the worldstate feed (newest first)
+  const allNews = arr(w?.news).filter(n => n?.message);
+  const dated = allNews
+    .filter(n => new Date(n.date).getFullYear() >= 2000)
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  (dated.length ? dated : allNews).slice(0, 8).forEach(n => {
+    const msg = clean(n.translations?.en || n.message || "Warframe Update");
+    const dMs = new Date(n.date).getTime();
+    const valid = Number.isFinite(dMs) && new Date(dMs).getFullYear() >= 2000;
+    const when = valid ? `${new Date(dMs).toLocaleDateString("en-US", { month:"short", day:"numeric", year:"numeric" })} · ${timeAgo(dMs)}` : "Pinned";
+    let tag, cls;
+    if(n.primeAccess || n.stream || DEAL_NEWS_RE.test(msg)) [tag, cls] = dealTagForText(msg, n);
+    else if(n.update) [tag, cls] = ["UPDATE", "news"];
+    else if(n.priority) [tag, cls] = ["PRIORITY", "news"];
+    else [tag, cls] = ["NEWS", "news"];
+    const link = safeUrl(n.link);
+    add({ tag, cls, title:msg, ends:when, price:"", free:false, img:safeUrl(n.imageLink), link, cta:"", detail:"", articleUrl:link });
+  });
+  return out;
+}
+
+let dlIdx = 0, dlTimer = null, dlPaused = false, dlToken = 0, dlLen = 0, dlRaf = 0;
+(() => {
+  const strip = $("dealsStrip");
+  if(strip){
+    strip.addEventListener("mouseenter", () => { dlPaused = true; });
+    strip.addEventListener("mouseleave", () => { dlPaused = false; });
+  }
+  /* event delegation for dot clicks — avoids duplicate listeners on each renderDeals() */
+  const _dotsWrap = dealsDots;
+  if(_dotsWrap) _dotsWrap.addEventListener("click", e => {
+    const dot = e.target.closest(".bd");
+    if(dot) showDealSlide(Number(dot.dataset.index) || 0);
+  });
+})();
+// slowly scroll long story text inside the right-hand column
+function startDetailScroll(){
+  cancelAnimationFrame(dlRaf);
+  const det = document.querySelector("#dealsBody .dl-slide.active .dl-detail");
+  if(!det || det.offsetParent === null) return;
+  det.scrollTop = 0;
+  const max = det.scrollHeight - det.clientHeight;
+  if(max <= 2) return;
+  const dur = 9500;
+  let elapsed = -1800, last = performance.now();
+  const step = t => {
+    const dt = t - last; last = t;
+    if(!dlPaused) elapsed += dt;
+    det.scrollTop = Math.max(0, Math.min(1, elapsed / dur)) * max;
+    if(elapsed < dur) dlRaf = requestAnimationFrame(step);
+  };
+  dlRaf = requestAnimationFrame(step);
+}
+function scheduleDeal(ms){
+  clearTimeout(dlTimer);
+  if(dlLen < 2) return;
+  if(ms == null){
+    const det = document.querySelector("#dealsBody .dl-slide.active .dl-detail");
+    const long = det && det.offsetParent !== null && det.scrollHeight > det.clientHeight + 2;
+    ms = long ? 14500 : 9000;
+  }
+  dlTimer = setTimeout(() => {
+    if(dlPaused){ scheduleDeal(1000); return; }
+    showDealSlide(dlIdx + 1);
+  }, ms);
+}
+function showDealSlide(n){
+  const slides = document.querySelectorAll("#dealsBody .dl-slide");
+  const dots = document.querySelectorAll("#dealsDots .bd");
+  if(!slides.length) return;
+  dlIdx = ((n % slides.length) + slides.length) % slides.length;
+  slides.forEach((e,i) => e.classList.toggle("active", i === dlIdx));
+  dots.forEach((e,i) => e.classList.toggle("active", i === dlIdx));
+  startDetailScroll();
+  scheduleDeal();
+}
+function dealSlideHTML(d, i){
+  const thumb = d.img
+    ? `<a class="dl-thumb"${d.link ? ` href="${esc(d.link)}" target="_blank" rel="noopener noreferrer"` : ""}><img src="${esc(d.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>` : "";
+  const price = d.price
+    ? (d.free ? `<span><s>${esc(d.price)}</s> <span class="dl-free">FREE</span></span>` : `<span>${esc(d.price)}</span>`)
+    : (d.free ? `<span class="dl-free">FREE</span>` : "");
+  const titleEl = d.link
+    ? `<a class="dl-title" href="${esc(d.link)}" target="_blank" rel="noopener noreferrer" title="${esc(d.title)}">${esc(d.title)}</a>`
+    : `<div class="dl-title" title="${esc(d.title)}">${esc(d.title)}</div>`;
+  const cached = d.articleUrl && articleCache.has(d.articleUrl) ? articleCache.get(d.articleUrl) : "";
+  const detail = d.detail || cached;
+  const loading = !detail && d.articleUrl && !articleCache.has(d.articleUrl);
+  const detailHTML = loading ? "Loading full story..." : esc(String(detail).replace(/\r/g, ""));
+  return `<div class="dl-slide${i===0 ? " active" : ""}${detail || loading ? " has-detail" : ""}"${d.articleUrl ? ` data-article="${esc(d.articleUrl)}"` : ""}>
+    ${thumb}
+    <div class="dl-content">
+      <div class="dl-head"><span class="dl-tag ${d.cls}">${esc(d.tag)}</span>${d.ends ? `<span class="dl-ends">${esc(d.ends)}</span>` : ""}</div>
+      ${titleEl}
+      <div class="dl-foot">${price}${d.link && d.cta ? `<a class="dl-link" href="${esc(d.link)}" target="_blank" rel="noopener noreferrer">${esc(d.cta)}</a>` : ""}</div>
+    </div>
+    <div class="dl-detail${loading ? " loading" : ""}">${detailHTML}</div>
+  </div>`;
+}
+async function renderDeals(w){
+  const token = ++dlToken;
+  const body = $("dealsBody"), dots = $("dealsDots");
+  if(!body) return;
+  let giveaways = [];
+  try{ giveaways = await loadGiveaways(); }catch(e){}
+  if(token !== dlToken) return;
+  const list = buildDealList(w, giveaways);
+  list.forEach(d => { d.total = list.length; });
+  dlLen = list.length;
+  if(!list.length){
+    body.innerHTML = `<div class="dl-slide active"><div class="dl-content"><div class="dl-tag giveaway" style="align-self:flex-start">ALL QUIET</div><div class="dl-title">No offers, giveaways or news right now.</div></div></div>`;
+    dots.innerHTML = "";
+    clearTimeout(dlTimer); cancelAnimationFrame(dlRaf);
+    return;
+  }
+  const keep = Math.min(dlIdx, list.length - 1);
+  body.innerHTML = list.map(dealSlideHTML).join("");
+  dots.innerHTML = list.map((_, i) => `<div class="bd" data-index="${i}"></div>`).join("");
+  showDealSlide(keep);
+
+  // pull the full story for each news post, then fill the right-hand column
+  list.filter(d => d.articleUrl && !articleCache.has(d.articleUrl)).forEach(d => {
+    fetchArticleText(d.articleUrl, d.title).then(txt => {
+      body.querySelectorAll(".dl-slide[data-article]").forEach(el => {
+        if(el.dataset.article !== d.articleUrl) return;
+        const det = el.querySelector(".dl-detail");
+        if(!det) return;
+        if(txt){
+          det.classList.remove("loading");
+          det.textContent = txt;
+          el.classList.add("has-detail");
+        } else {
+          el.classList.remove("has-detail");
+        }
+        if(el.classList.contains("active")){ startDetailScroll(); scheduleDeal(); }
+      });
+    });
+  });
 }
 
 let currentWorld = null;
